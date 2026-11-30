@@ -19,30 +19,46 @@ public class DataInitializer {
                                       VaccineRecordRepository vaccineRepository,
                                       PasswordEncoder passwordEncoder) {
         return args -> {
-            // 1. Usuarios demo
+            // 1. Usuarios demo diferenciados por perfil
             if (userRepository.count() == 0) {
-                User vetUser = new User(
+                userRepository.save(new User(
                         "vet@vetcare.com",
                         "vet@vetcare.com",
                         passwordEncoder.encode("password123"),
                         "Dra. Camila Morales",
                         Role.ROLE_VET,
                         "MP-84920"
-                );
-                userRepository.save(vetUser);
+                ));
 
-                User adminUser = new User(
+                userRepository.save(new User(
                         "admin@vetcare.com",
                         "admin@vetcare.com",
                         passwordEncoder.encode("admin123"),
                         "Dr. Javier Soto",
                         Role.ROLE_ADMIN,
                         "MP-11234"
-                );
-                userRepository.save(adminUser);
+                ));
+
+                userRepository.save(new User(
+                        "asistente@vetcare.com",
+                        "asistente@vetcare.com",
+                        passwordEncoder.encode("asistente123"),
+                        "Sofía Herrera",
+                        Role.ROLE_ASSISTANT,
+                        "TEC-4021"
+                ));
+
+                userRepository.save(new User(
+                        "tutor@vetcare.com",
+                        "tutor@vetcare.com",
+                        passwordEncoder.encode("tutor123"),
+                        "Valentina Silva",
+                        Role.ROLE_OWNER,
+                        null
+                ));
             }
 
-            // 2. Pacientes demo
+            // 2. Pacientes demo con foto individual de alta resolución
             if (patientRepository.count() == 0) {
                 Patient thor = new Patient();
                 thor.setHcCode("HC-9482");
@@ -56,10 +72,10 @@ public class DataInitializer {
                 thor.setMicrochip("981098107654321");
                 thor.setOwnerName("Valentina Silva");
                 thor.setOwnerPhone("+56 9 8765 4321");
-                thor.setOwnerEmail("valentina.silva@email.com");
+                thor.setOwnerEmail("tutor@vetcare.com");
                 thor.setAllergies("Cefalexina (reacción cutánea moderada)");
                 thor.setStatusLabel("En tratamiento");
-                thor.setPhotoUrl("https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=400");
+                thor.setPhotoUrl("https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=500");
                 Patient savedThor = patientRepository.save(thor);
 
                 Patient luna = new Patient();
@@ -77,7 +93,7 @@ public class DataInitializer {
                 luna.setOwnerEmail("cmendoza@email.com");
                 luna.setAllergies("Ninguna conocida");
                 luna.setStatusLabel("Estable");
-                luna.setPhotoUrl("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=400");
+                luna.setPhotoUrl("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=500");
                 Patient savedLuna = patientRepository.save(luna);
 
                 Patient max = new Patient();
@@ -95,10 +111,64 @@ public class DataInitializer {
                 max.setOwnerEmail("drojas@email.com");
                 max.setAllergies("Ninguna conocida");
                 max.setStatusLabel("En observación");
-                max.setPhotoUrl("https://images.unsplash.com/photo-1589941013453-ec89f33b5455?auto=format&fit=crop&q=80&w=400");
-                patientRepository.save(max);
+                max.setPhotoUrl("https://images.unsplash.com/photo-1589941013453-ec89f33b5455?auto=format&fit=crop&q=80&w=500");
+                Patient savedMax = patientRepository.save(max);
 
-                // 3. Consultas clínicas demo para Thor
+                Patient bella = new Patient();
+                bella.setHcCode("HC-6540");
+                bella.setName("Bella");
+                bella.setSpecies("Canino");
+                bella.setBreed("Bulldog Francés");
+                bella.setSex("Hembra");
+                bella.setNeutered(true);
+                bella.setBirthDate(LocalDate.now().minusYears(3));
+                bella.setWeightKg(11.2);
+                bella.setMicrochip("981098105544332");
+                bella.setOwnerName("Andrés Paredes");
+                bella.setOwnerPhone("+56 9 6655 4433");
+                bella.setOwnerEmail("aparedes@email.com");
+                bella.setAllergies("Pollo (dermatitis alimentaria)");
+                bella.setStatusLabel("Estable");
+                bella.setPhotoUrl("https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=500");
+                patientRepository.save(bella);
+
+                Patient milo = new Patient();
+                milo.setHcCode("HC-5912");
+                milo.setName("Milo");
+                milo.setSpecies("Felino");
+                milo.setBreed("Atigrado Europeo");
+                milo.setSex("Macho");
+                milo.setNeutered(true);
+                milo.setBirthDate(LocalDate.now().minusYears(1).minusMonths(5));
+                milo.setWeightKg(4.8);
+                milo.setMicrochip("981098109911223");
+                milo.setOwnerName("Valentina Silva");
+                milo.setOwnerPhone("+56 9 8765 4321");
+                milo.setOwnerEmail("tutor@vetcare.com");
+                milo.setAllergies("Ninguna conocida");
+                milo.setStatusLabel("Estable");
+                milo.setPhotoUrl("https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&q=80&w=500");
+                patientRepository.save(milo);
+
+                Patient kiko = new Patient();
+                kiko.setHcCode("HC-4410");
+                kiko.setName("Kiko");
+                kiko.setSpecies("Exótico");
+                kiko.setBreed("Conejo Holandés Enano");
+                kiko.setSex("Macho");
+                kiko.setNeutered(false);
+                kiko.setBirthDate(LocalDate.now().minusYears(2));
+                kiko.setWeightKg(1.6);
+                kiko.setMicrochip("981098104411009");
+                kiko.setOwnerName("Lucía Fernández");
+                kiko.setOwnerPhone("+56 9 5432 1987");
+                kiko.setOwnerEmail("lfernandez@email.com");
+                kiko.setAllergies("Amoxicilina (contraindicado en lagomorfos)");
+                kiko.setStatusLabel("En tratamiento");
+                kiko.setPhotoUrl("https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=500");
+                Patient savedKiko = patientRepository.save(kiko);
+
+                // 3. Consultas clínicas demo
                 Consultation c1 = new Consultation();
                 c1.setCode("CNS-2026-0881");
                 c1.setPatientId(savedThor.getId());
@@ -114,8 +184,41 @@ public class DataInitializer {
                 c1.setDiagnosis("Gastroenteritis bacteriana / transgresión alimentaria aguda");
                 c1.setCieVetCode("K52.9");
                 c1.setTreatment("Fluidoterapia SC, Maropitant (Cerenia) 1mg/kg, Ranitidina y dieta blanda gastrointestinal 5 días.");
-                c1.setPrescriptionsJson("[{\"name\":\"Cerenia (Maropitant)\",\"dosage\":\"1 mg/kg SC dosis única\"},{\"name\":\"Probióticos Caninos\",\"dosage\":\"1 sachet cada 24h por 7 días\"}]");
                 consultationRepository.save(c1);
+
+                Consultation c2 = new Consultation();
+                c2.setCode("CNS-2026-0895");
+                c2.setPatientId(savedMax.getId());
+                c2.setVetName("Dr. Javier Soto");
+                c2.setConsultationType("REVISION");
+                c2.setTitle("Evaluación ortopédica de cadera");
+                c2.setChiefComplaint("Leve claudicación en miembro posterior derecho tras ejercicio");
+                c2.setAnamnesis("Propietaria nota rigidez al levantarse en las mañanas desde hace 4 días.");
+                c2.setTemperatureC(38.4);
+                c2.setHeartRateBpm(92);
+                c2.setRespiratoryRateRpm(22);
+                c2.setWeightKg(36.8);
+                c2.setDiagnosis("Inflamación articular coxofemoral leve en observación");
+                c2.setCieVetCode("M16.9");
+                c2.setTreatment("Reposo relativo 7 días, condroprotector oral diario y Meloxicam 0.1mg/kg por 4 días.");
+                consultationRepository.save(c2);
+
+                Consultation c3 = new Consultation();
+                c3.setCode("CNS-2026-0902");
+                c3.setPatientId(savedKiko.getId());
+                c3.setVetName("Dra. Camila Morales");
+                c3.setConsultationType("GENERAL");
+                c3.setTitle("Control dental y desgaste de incisivos");
+                c3.setChiefComplaint("Disminución leve en ingesta de heno");
+                c3.setAnamnesis("Se observa sobrecrecimiento leve de molares superiores.");
+                c3.setTemperatureC(39.1);
+                c3.setHeartRateBpm(190);
+                c3.setRespiratoryRateRpm(48);
+                c3.setWeightKg(1.6);
+                c3.setDiagnosis("Maloclusión dental leve grado I");
+                c3.setCieVetCode("K07.4");
+                c3.setTreatment("Limado dental conservador, aumentar fibra con heno Timothy ad libitum y control en 15 días.");
+                consultationRepository.save(c3);
 
                 // 4. Vacunas demo
                 VaccineRecord v1 = new VaccineRecord();
@@ -147,6 +250,16 @@ public class DataInitializer {
                 v3.setVetName("Dra. Camila Morales");
                 v3.setStatus("APLICADA");
                 vaccineRepository.save(v3);
+
+                VaccineRecord v4 = new VaccineRecord();
+                v4.setPatientId(savedMax.getId());
+                v4.setVaccineName("Bordetella (Tos de las Perreras)");
+                v4.setApplicationDate(LocalDate.now().minusMonths(11));
+                v4.setNextDueDate(LocalDate.now().plusDays(12));
+                v4.setBatchNumber("BD-7721");
+                v4.setVetName("Dra. Camila Morales");
+                v4.setStatus("PENDIENTE");
+                vaccineRepository.save(v4);
             }
         };
     }

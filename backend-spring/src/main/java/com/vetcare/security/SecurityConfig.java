@@ -2,6 +2,7 @@ package com.vetcare.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -69,10 +70,11 @@ public class SecurityConfig {
                 // Consola H2 para depuración
                 .requestMatchers("/h2-console/**").permitAll()
                 // Auth endpoints públicos (login, registro)
-                .requestMatchers("/api/auth/**").permitAll()
-                // Healthcheck público
-                .requestMatchers("/api/health").permitAll()
-                // Todo el resto de la API requiere autenticación JWT
+                .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
+                // Portal de consulta pública sin necesidad de inicio de sesión
+                .requestMatchers("/api/public/**", "/api/health").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/patients/**", "/api/vaccinations/**", "/api/dashboard/stats", "/api/consultations/**").permitAll()
+                // Todo el resto de la API (mutaciones POST/PUT/DELETE/PATCH y /api/auth/me) requiere autenticación JWT
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().permitAll()
             );

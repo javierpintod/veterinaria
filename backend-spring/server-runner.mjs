@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DEFAULT_PORT = parseInt(process.env.PORT || '8080', 10);
+const DEFAULT_PORT = parseInt(process.env.PORT || '8084', 10);
 const JWT_SECRET = '404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970';
 const STATIC_INDEX = path.join(__dirname, 'src/main/resources/static/index.html');
 
-// Memoria inicial sincronizada con DataInitializer de Spring Boot
+// Usuarios por rol sincronizados con DataInitializer de Spring Boot
 const users = [
   {
     id: 1,
@@ -30,6 +30,24 @@ const users = [
     fullName: 'Dr. Javier Soto',
     role: 'ROLE_ADMIN',
     licenseNumber: 'MP-11234'
+  },
+  {
+    id: 3,
+    username: 'asistente@vetcare.com',
+    email: 'asistente@vetcare.com',
+    passwordHash: hashPassword('asistente123'),
+    fullName: 'Sofía Herrera',
+    role: 'ROLE_ASSISTANT',
+    licenseNumber: 'TEC-4021'
+  },
+  {
+    id: 4,
+    username: 'tutor@vetcare.com',
+    email: 'tutor@vetcare.com',
+    passwordHash: hashPassword('tutor123'),
+    fullName: 'Valentina Silva',
+    role: 'ROLE_OWNER',
+    licenseNumber: null
   }
 ];
 
@@ -47,10 +65,10 @@ let patients = [
     microchip: '981098107654321',
     ownerName: 'Valentina Silva',
     ownerPhone: '+56 9 8765 4321',
-    ownerEmail: 'valentina.silva@email.com',
+    ownerEmail: 'tutor@vetcare.com',
     allergies: 'Cefalexina (reacción cutánea moderada)',
     statusLabel: 'En tratamiento',
-    photoUrl: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=400'
+    photoUrl: 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=500'
   },
   {
     id: 2,
@@ -68,7 +86,7 @@ let patients = [
     ownerEmail: 'cmendoza@email.com',
     allergies: 'Ninguna conocida',
     statusLabel: 'Estable',
-    photoUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=400'
+    photoUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=500'
   },
   {
     id: 3,
@@ -86,7 +104,61 @@ let patients = [
     ownerEmail: 'drojas@email.com',
     allergies: 'Ninguna conocida',
     statusLabel: 'En observación',
-    photoUrl: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5455?auto=format&fit=crop&q=80&w=400'
+    photoUrl: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5455?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 4,
+    hcCode: 'HC-6540',
+    name: 'Bella',
+    species: 'Canino',
+    breed: 'Bulldog Francés',
+    sex: 'Hembra',
+    neutered: true,
+    birthDate: '2023-06-12',
+    weightKg: 11.2,
+    microchip: '981098105544332',
+    ownerName: 'Andrés Paredes',
+    ownerPhone: '+56 9 6655 4433',
+    ownerEmail: 'aparedes@email.com',
+    allergies: 'Pollo (dermatitis alimentaria)',
+    statusLabel: 'Estable',
+    photoUrl: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 5,
+    hcCode: 'HC-5912',
+    name: 'Milo',
+    species: 'Felino',
+    breed: 'Atigrado Europeo',
+    sex: 'Macho',
+    neutered: true,
+    birthDate: '2025-06-05',
+    weightKg: 4.8,
+    microchip: '981098109911223',
+    ownerName: 'Valentina Silva',
+    ownerPhone: '+56 9 8765 4321',
+    ownerEmail: 'tutor@vetcare.com',
+    allergies: 'Ninguna conocida',
+    statusLabel: 'Estable',
+    photoUrl: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&q=80&w=500'
+  },
+  {
+    id: 6,
+    hcCode: 'HC-4410',
+    name: 'Kiko',
+    species: 'Exótico',
+    breed: 'Conejo Holandés Enano',
+    sex: 'Macho',
+    neutered: false,
+    birthDate: '2024-09-18',
+    weightKg: 1.6,
+    microchip: '981098104411009',
+    ownerName: 'Lucía Fernández',
+    ownerPhone: '+56 9 5432 1987',
+    ownerEmail: 'lfernandez@email.com',
+    allergies: 'Amoxicilina (contraindicado en lagomorfos)',
+    statusLabel: 'En tratamiento',
+    photoUrl: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=500'
   }
 ];
 
@@ -107,7 +179,43 @@ let consultations = [
     diagnosis: 'Gastroenteritis bacteriana / transgresión alimentaria aguda',
     cieVetCode: 'K52.9',
     treatment: 'Fluidoterapia SC, Maropitant (Cerenia) 1mg/kg, Ranitidina y dieta blanda gastrointestinal 5 días.',
-    createdAt: new Date().toISOString()
+    createdAt: new Date(Date.now() - 3600 * 1000 * 2).toISOString()
+  },
+  {
+    id: 2,
+    code: 'CNS-2026-0895',
+    patientId: 3,
+    vetName: 'Dr. Javier Soto',
+    consultationType: 'REVISION',
+    title: 'Evaluación ortopédica de cadera',
+    chiefComplaint: 'Leve claudicación en miembro posterior derecho tras ejercicio',
+    anamnesis: 'Propietaria nota rigidez al levantarse en las mañanas desde hace 4 días.',
+    temperatureC: 38.4,
+    heartRateBpm: 92,
+    respiratoryRateRpm: 22,
+    weightKg: 36.8,
+    diagnosis: 'Inflamación articular coxofemoral leve en observación',
+    cieVetCode: 'M16.9',
+    treatment: 'Reposo relativo 7 días, condroprotector oral diario y Meloxicam 0.1mg/kg por 4 días.',
+    createdAt: new Date(Date.now() - 3600 * 1000 * 5).toISOString()
+  },
+  {
+    id: 3,
+    code: 'CNS-2026-0902',
+    patientId: 6,
+    vetName: 'Dra. Camila Morales',
+    consultationType: 'GENERAL',
+    title: 'Control dental y desgaste de incisivos',
+    chiefComplaint: 'Disminución leve en ingesta de heno',
+    anamnesis: 'Se observa sobrecrecimiento leve de molares superiores.',
+    temperatureC: 39.1,
+    heartRateBpm: 190,
+    respiratoryRateRpm: 48,
+    weightKg: 1.6,
+    diagnosis: 'Maloclusión dental leve grado I',
+    cieVetCode: 'K07.4',
+    treatment: 'Limado dental conservador, aumentar fibra con heno Timothy ad libitum y control en 15 días.',
+    createdAt: new Date(Date.now() - 3600 * 1000 * 8).toISOString()
   }
 ];
 
@@ -141,6 +249,16 @@ let vaccinations = [
     batchNumber: 'TF-8831',
     vetName: 'Dra. Camila Morales',
     status: 'APLICADA'
+  },
+  {
+    id: 4,
+    patientId: 3,
+    vaccineName: 'Bordetella (Tos de las Perreras)',
+    applicationDate: '2025-12-12',
+    nextDueDate: '2026-12-12',
+    batchNumber: 'BD-7721',
+    vetName: 'Dra. Camila Morales',
+    status: 'PENDIENTE'
   }
 ];
 
@@ -208,12 +326,20 @@ function verifyJwt(token) {
   }
 }
 
+function maskOwnerName(fullName) {
+  if (!fullName) return 'Tutor registrado';
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0];
+  return `${parts[0]} ${parts[1][0]}.`;
+}
+
 function parseJsonBody(req) {
   return new Promise((resolve) => {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
+    const chunks = [];
+    req.on('data', chunk => chunks.push(chunk));
     req.on('end', () => {
       try {
+        const body = Buffer.concat(chunks).toString('utf-8');
         resolve(body ? JSON.parse(body) : {});
       } catch {
         resolve({});
@@ -237,7 +363,6 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
   const method = req.method;
 
-  // Manejo de CORS Preflight
   if (method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
@@ -261,16 +386,60 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, {
       status: 'UP',
       service: 'VetCare Pro API (Spring Boot Compatible)',
-      version: '1.0.0',
-      auth: 'JWT Bearer Token'
+      version: '2.0.0',
+      auth: 'JWT Bearer Token + Public Consultation Portal'
     });
   }
 
-  // 3. Autenticación JWT: Login
+  // 3. Portal de Consulta Pública (SIN necesidad de inicio de sesión)
+  if (pathname === '/api/public/lookup' && method === 'GET') {
+    const q = (url.searchParams.get('query') || '').trim().toLowerCase();
+    const matches = q
+      ? patients.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.hcCode.toLowerCase().includes(q) ||
+          (p.microchip && p.microchip.toLowerCase().includes(q)) ||
+          (p.breed && p.breed.toLowerCase().includes(q))
+        )
+      : patients;
+
+    const results = matches.map(p => {
+      const pVaccines = vaccinations.filter(v => v.patientId === p.id);
+      const pConsults = consultations.filter(c => c.patientId === p.id);
+      const lastC = pConsults[0] || null;
+      return {
+        id: p.id,
+        hcCode: p.hcCode,
+        name: p.name,
+        species: p.species,
+        breed: p.breed,
+        sex: p.sex,
+        weightKg: p.weightKg,
+        microchip: p.microchip,
+        statusLabel: p.statusLabel,
+        photoUrl: p.photoUrl,
+        allergies: p.allergies,
+        ownerDisplay: maskOwnerName(p.ownerName),
+        vaccines: pVaccines,
+        lastConsultation: lastC ? {
+          code: lastC.code,
+          title: lastC.title,
+          consultationType: lastC.consultationType,
+          diagnosis: lastC.diagnosis,
+          vetName: lastC.vetName,
+          createdAt: lastC.createdAt
+        } : null
+      };
+    });
+
+    return sendJson(res, 200, results);
+  }
+
+  // 4. Autenticación JWT: Login
   if (pathname === '/api/auth/login' && method === 'POST') {
     const body = await parseJsonBody(req);
-    const identifier = body.username;
-    const password = body.password;
+    const identifier = (body.username || '').trim();
+    const password = body.password || '';
 
     const user = users.find(u => u.username === identifier || u.email === identifier);
     if (!user || user.passwordHash !== hashPassword(password)) {
@@ -293,10 +462,10 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // 4. Autenticación JWT: Registro
+  // 5. Autenticación JWT: Registro
   if (pathname === '/api/auth/register' && method === 'POST') {
     const body = await parseJsonBody(req);
-    const { username, email, password, fullName, licenseNumber } = body;
+    const { username, email, password, fullName, role, licenseNumber } = body;
 
     if (!username || !password) {
       return sendJson(res, 400, { error: 'Faltan campos obligatorios' });
@@ -306,14 +475,17 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 400, { error: 'El usuario o correo ya está registrado' });
     }
 
+    const allowedRoles = ['ROLE_VET', 'ROLE_ASSISTANT', 'ROLE_OWNER', 'ROLE_ADMIN'];
+    const assignedRole = allowedRoles.includes(role) ? role : 'ROLE_OWNER';
+
     const newUser = {
       id: users.length + 1,
       username,
       email: email || username,
       passwordHash: hashPassword(password),
-      fullName: fullName || 'Médico Veterinario',
-      role: 'ROLE_VET',
-      licenseNumber: licenseNumber || 'MP-' + Math.floor(10000 + Math.random() * 90000)
+      fullName: fullName || 'Usuario VetCare',
+      role: assignedRole,
+      licenseNumber: licenseNumber || (assignedRole === 'ROLE_VET' ? 'MP-' + Math.floor(10000 + Math.random() * 90000) : null)
     };
 
     users.push(newUser);
@@ -330,11 +502,10 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // 5. Autenticación JWT: Usuario actual /api/auth/me
+  // 6. Autenticación JWT: Usuario actual
   if (pathname === '/api/auth/me' && method === 'GET') {
     const authHeader = req.headers['authorization'] || '';
-    const token = authHeader.replace(/^Bearer\s+/i, '');
-    const payload = verifyJwt(token);
+    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
 
     if (!payload) {
       return sendJson(res, 401, { error: 'No autorizado: Token JWT inválido o expirado' });
@@ -353,17 +524,27 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  // 6. Dashboard Stats
+  // 7. Dashboard Stats enriquecidos
   if (pathname === '/api/dashboard/stats' && method === 'GET') {
+    const speciesCount = { Canino: 0, Felino: 0, Exótico: 0 };
+    patients.forEach(p => {
+      if (speciesCount[p.species] !== undefined) speciesCount[p.species]++;
+      else speciesCount[p.species] = 1;
+    });
+
     return sendJson(res, 200, {
       totalPatients: patients.length,
       todayConsultations: consultations.length,
       pendingVaccines: vaccinations.filter(v => v.status === 'PENDIENTE').length,
-      inTreatmentCount: patients.filter(p => p.statusLabel === 'En tratamiento' || p.statusLabel === 'En observación').length
+      appliedVaccines: vaccinations.filter(v => v.status === 'APLICADA').length,
+      inTreatmentCount: patients.filter(p => p.statusLabel === 'En tratamiento').length,
+      inObservationCount: patients.filter(p => p.statusLabel === 'En observación').length,
+      stableCount: patients.filter(p => p.statusLabel === 'Estable').length,
+      speciesBreakdown: speciesCount
     });
   }
 
-  // 7. Pacientes: GET /api/patients
+  // 8. Pacientes: GET /api/patients
   if (pathname === '/api/patients' && method === 'GET') {
     const q = url.searchParams.get('query')?.toLowerCase();
     if (q) {
@@ -371,20 +552,46 @@ const server = http.createServer(async (req, res) => {
         p.name.toLowerCase().includes(q) ||
         p.hcCode.toLowerCase().includes(q) ||
         p.ownerName.toLowerCase().includes(q) ||
-        (p.breed && p.breed.toLowerCase().includes(q))
+        (p.breed && p.breed.toLowerCase().includes(q)) ||
+        (p.microchip && p.microchip.toLowerCase().includes(q))
       );
       return sendJson(res, 200, filtered);
     }
     return sendJson(res, 200, patients);
   }
 
-  // Pacientes: GET /api/patients/:id
+  // Pacientes: GET / PUT / DELETE /api/patients/:id
   const patientMatch = pathname.match(/^\/api\/patients\/(\d+)$/);
-  if (patientMatch && method === 'GET') {
-    const id = parseInt(patientMatch[1]);
-    const patient = patients.find(p => p.id === id);
-    if (patient) return sendJson(res, 200, patient);
-    return sendJson(res, 404, { error: 'Paciente no encontrado' });
+  if (patientMatch) {
+    const id = parseInt(patientMatch[1], 10);
+    const idx = patients.findIndex(p => p.id === id);
+
+    if (method === 'GET') {
+      if (idx !== -1) return sendJson(res, 200, patients[idx]);
+      return sendJson(res, 404, { error: 'Paciente no encontrado' });
+    }
+
+    const authHeader = req.headers['authorization'] || '';
+    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
+    if (!payload) {
+      return sendJson(res, 401, { error: 'No autorizado: Debes iniciar sesión con JWT' });
+    }
+
+    if (idx === -1) return sendJson(res, 404, { error: 'Paciente no encontrado' });
+
+    if (method === 'PUT') {
+      const body = await parseJsonBody(req);
+      patients[idx] = { ...patients[idx], ...body, id };
+      return sendJson(res, 200, patients[idx]);
+    }
+
+    if (method === 'DELETE') {
+      if (payload.role !== 'ROLE_ADMIN' && payload.role !== 'ROLE_VET') {
+        return sendJson(res, 403, { error: 'Permisos insuficientes para eliminar pacientes' });
+      }
+      patients.splice(idx, 1);
+      return sendJson(res, 200, { message: 'Paciente eliminado correctamente' });
+    }
   }
 
   // Pacientes: POST /api/patients (Protegido con JWT)
@@ -396,11 +603,19 @@ const server = http.createServer(async (req, res) => {
     }
 
     const body = await parseJsonBody(req);
+    const defaultPhotos = {
+      Canino: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=500',
+      Felino: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=500',
+      Exótico: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&q=80&w=500'
+    };
+
+    const species = body.species || 'Canino';
+    const nextId = patients.reduce((max, p) => Math.max(max, p.id), 0) + 1;
     const newPatient = {
-      id: patients.length + 1,
+      id: nextId,
       hcCode: body.hcCode || 'HC-' + Math.floor(1000 + Math.random() * 9000),
       name: body.name,
-      species: body.species || 'Canino',
+      species,
       breed: body.breed || 'Mestizo',
       sex: body.sex || 'Macho',
       neutered: Boolean(body.neutered),
@@ -412,24 +627,23 @@ const server = http.createServer(async (req, res) => {
       ownerEmail: body.ownerEmail || '',
       allergies: body.allergies || 'Ninguna conocida',
       statusLabel: body.statusLabel || 'Estable',
-      photoUrl: body.photoUrl || 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400'
+      photoUrl: body.photoUrl || defaultPhotos[species] || defaultPhotos.Canino
     };
 
     patients.unshift(newPatient);
     return sendJson(res, 201, newPatient);
   }
 
-  // 8. Consultas: GET /api/consultations
+  // 9. Consultas: GET / POST
   if (pathname === '/api/consultations' && method === 'GET') {
     const patientId = url.searchParams.get('patientId');
     if (patientId) {
-      const pid = parseInt(patientId);
+      const pid = parseInt(patientId, 10);
       return sendJson(res, 200, consultations.filter(c => c.patientId === pid));
     }
     return sendJson(res, 200, consultations);
   }
 
-  // Consultas: POST /api/consultations (Protegido con JWT)
   if (pathname === '/api/consultations' && method === 'POST') {
     const authHeader = req.headers['authorization'] || '';
     const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
@@ -441,15 +655,15 @@ const server = http.createServer(async (req, res) => {
     const newConsultation = {
       id: consultations.length + 1,
       code: 'CNS-2026-' + Math.floor(1000 + Math.random() * 9000),
-      patientId: parseInt(body.patientId),
+      patientId: parseInt(body.patientId, 10),
       vetName: body.vetName || payload.sub,
       consultationType: body.consultationType || 'GENERAL',
       title: body.title,
       chiefComplaint: body.chiefComplaint || '',
       anamnesis: body.anamnesis || '',
       temperatureC: parseFloat(body.temperatureC) || null,
-      heartRateBpm: parseInt(body.heartRateBpm) || null,
-      respiratoryRateRpm: parseInt(body.respiratoryRateRpm) || null,
+      heartRateBpm: parseInt(body.heartRateBpm, 10) || null,
+      respiratoryRateRpm: parseInt(body.respiratoryRateRpm, 10) || null,
       weightKg: parseFloat(body.weightKg) || null,
       diagnosis: body.diagnosis || '',
       treatment: body.treatment || '',
@@ -460,17 +674,31 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 201, newConsultation);
   }
 
-  // 9. Vacunaciones: GET /api/vaccinations
+  // 10. Vacunaciones: GET / POST / PATCH
   if (pathname === '/api/vaccinations' && method === 'GET') {
     const patientId = url.searchParams.get('patientId');
     if (patientId) {
-      const pid = parseInt(patientId);
+      const pid = parseInt(patientId, 10);
       return sendJson(res, 200, vaccinations.filter(v => v.patientId === pid));
     }
     return sendJson(res, 200, vaccinations);
   }
 
-  // 404 para cualquier otra ruta
+  const vacStatusMatch = pathname.match(/^\/api\/vaccinations\/(\d+)\/status$/);
+  if (vacStatusMatch && method === 'PATCH') {
+    const authHeader = req.headers['authorization'] || '';
+    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
+    if (!payload) return sendJson(res, 401, { error: 'No autorizado' });
+
+    const vid = parseInt(vacStatusMatch[1], 10);
+    const record = vaccinations.find(v => v.id === vid);
+    if (!record) return sendJson(res, 404, { error: 'Registro no encontrado' });
+
+    const body = await parseJsonBody(req);
+    record.status = body.status || 'APLICADA';
+    return sendJson(res, 200, record);
+  }
+
   sendJson(res, 404, { error: 'Ruta no encontrada', path: pathname });
 });
 
@@ -488,8 +716,7 @@ function startServer(portToTry) {
     console.log(`=======================================================`);
     console.log(`🐾 VetCare Pro Server Activo`);
     console.log(`🌐 URL: http://localhost:${portToTry}`);
-    console.log(`🛡️  Seguridad: JWT Bearer Authentication Habilitada`);
-    console.log(`🔑 Credenciales Demo: vet@vetcare.com / password123`);
+    console.log(`🛡️  Seguridad: JWT Multi-Perfil + Portal Consulta Pública`);
     console.log(`=======================================================`);
   });
 }

@@ -53,7 +53,7 @@ public class Patient {
     @Column(name = "status_label", length = 50)
     private String statusLabel; // En tratamiento, Estable, En observación, Alta
 
-    @Column(name = "photo_url", length = 300)
+    @Column(name = "photo_url", columnDefinition = "TEXT")
     private String photoUrl;
 
     @Column(name = "created_at")
