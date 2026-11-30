@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#89f5e7", "surface-dim": "#cbdbf5", "on-primary-container": "#a3faef", "surface-container": "#e5eeff", "tertiary-fixed": "#e1e0ff", "outline-variant": "#bdc9c6", "error-container": "#ffdad6", "primary": "#005c55", "on-tertiary-fixed-variant": "#2f2ebe", "on-primary-fixed-variant": "#00504a", "surface-container-high": "#dce9ff", "on-primary-fixed": "#00201d", "tertiary-container": "#5457e2", "on-tertiary": "#ffffff", "inverse-surface": "#213145", "secondary-fixed-dim": "#6bd8cb", "tertiary-fixed-dim": "#c0c1ff", "surface-bright": "#f8f9ff", "primary-fixed-dim": "#80d5cb", "tertiary": "#3b3bc9", "surface-container-low": "#eff4ff", "surface-container-lowest": "#ffffff", "surface-tint": "#006a63", "on-primary": "#ffffff", "background": "#f8f9ff", "secondary-container": "#86f2e4", "on-surface": "#0b1c30", "inverse-primary": "#80d5cb", "primary-fixed": "#9cf2e8", "on-surface-variant": "#3e4947", "on-secondary-fixed-variant": "#005049", "on-error": "#ffffff", "surface": "#f8f9ff", "on-tertiary-fixed": "#07006c", "secondary": "#006a61", "on-secondary-container": "#006f66", "on-secondary-fixed": "#00201d", "on-secondary": "#ffffff", "primary-container": "#0f766e", "surface-container-highest": "#d3e4fe", "inverse-on-surface": "#eaf1ff", "surface-variant": "#d3e4fe", "on-background": "#0b1c30", "error": "#ba1a1a", "outline": "#6e7977", "on-error-container": "#93000a", "on-tertiary-container": "#eae8ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-md": "1.5rem", "space-xl": "2rem", "space-sm": "0.5rem", "margin": "1rem", "gutter-lg": "2rem", "gutter": "1rem", "margin-lg": "2.5rem", "space-xs": "0.25rem", "margin-md": "2rem", "space-md": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "headline-sm": ["Plus Jakarta Sans"], "metric-display": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-xl": ["Plus Jakarta Sans"] }, "fontSize": { "headline-sm": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "600" }], "metric-display": ["1.875rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-lg-mobile": ["1.375rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-xl-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "headline-xl": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-lowest"><img alt="VetCare Pro Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAeVLussiAB_yHx0riVOBMgvH1HIfo7CAiriEJ9cCYfv3oL4q_i-VMiBlUGX159tYyYAbnKstl1ZhsjxOY-RNtmfvfdW2w0aqGWZsH-18R-vYw0p0Bt7wSPQtT0NMe0OX7ZauOVmIuPnIZMA3_N8wVQsCHYpuClcv17SdFik-7E0HrDZvy8_FpWaiOAAq4_ZVq-Ojwp37a3oKUOo_ZXNM41JFubrcIoyVb8PDhaZq4"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">VetCare Pro</span><span class="font-label-sm text-label-sm text-on-surface-variant">Hospital Clínico Veterinario</span></div></div><div class="px-space-md py-space-sm"><div class="font-label-sm text-label-sm text-on-surface-variant uppercase px-space-sm py-space-xs font-semibold">Módulos Clínicos</div></div><nav class="flex flex-col gap-space-xs px-space-md" data-active-classes="bg-primary-container text-on-primary font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Dashboard</span><span class="font-label-sm text-label-sm opacity-80 font-normal">KPIs &amp; Reporte Ejecutivo IA</span></div></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="ficha-clinica-pacientes" href="#"><span class="material-symbols-outlined text-[20px]">pets</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Ficha Clínica &amp; Pacientes</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Perfil, historial &amp; constantes</span></div></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="vacunacion-inmunizaciones" href="#"><span class="material-symbols-outlined text-[20px]">vaccines</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Vacunación &amp; Inmunizaciones</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Lotes, alertas &amp; calendario</span></div></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="directorio-de-propietarios" href="#"><span class="material-symbols-outlined text-[20px]">contact_page</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Directorio Propietarios</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Clientes &amp; tutores vinculados</span></div></a></nav></div><div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-label-sm text-label-sm text-primary font-semibold">Abierto</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">Urgencias Activas</span></div><div class="flex flex-col gap-space-xs px-space-xs py-space-xs"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-secondary">database</span><span class="font-label-sm text-label-sm">PostgreSQL Online</span></div><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-primary">dns</span><span class="font-label-sm text-label-sm">Spring Boot 3.3 Core</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-gutter-lg flex items-center justify-between gap-space-md"><div class="flex-1 max-w-md relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-space-md py-space-xs bg-surface-container-low rounded-lg text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary font-body-sm text-body-sm transition-all" placeholder="Buscar por DNI, microchip o mascota..." type="text"/></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-primary text-on-primary px-space-md py-space-xs rounded-lg hover:bg-primary-container transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span class="font-label-lg text-label-lg">Nueva Consulta</span></button><button class="flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-space-xs rounded-lg hover:bg-tertiary-fixed-dim transition-all" type="button"><span class="material-symbols-outlined text-[18px] text-tertiary">auto_awesome</span><span class="font-label-lg text-label-lg font-semibold">Copiloto IA</span></button><div class="relative flex items-center justify-center p-space-xs rounded-lg hover:bg-surface-container transition-colors cursor-pointer"><span class="material-symbols-outlined text-on-surface-variant">notifications</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-error text-on-error font-label-sm text-[10px] flex items-center justify-center font-bold">3</span></div><div class="flex items-center gap-space-sm pl-space-sm border-l border-surface-container-high"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbAEoEa9R5uk-EQN7ueqCw6QdGRrnk-8LIly-1BXBTLrjrtXgOwZ6L2ZTohkRcLVaON50u9PvOgKGEMahjJhl9RjNw2wAzB1QZTUARZt2NRPtuVPE8OYp5BrXWv7n3KQNsCM0AJis_MZ-dvNhrhgXpAqzZGmP9V4AlbyKsd6YYrv1Yhe8ar8rcRJd-KlIOAZdMi-XL5xWCPCdjqDp8RG-1V_Cy_J7GRlOcM2P5FlE"/><div class="hidden xl:flex flex-col text-left"><span class="font-label-md text-label-md font-semibold text-on-surface leading-tight">Dra. Elena Ramos</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Mat. Col. #28491</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-gutter-lg py-space-xl flex flex-col gap-space-xl">
+<!-- Top Action & Context Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider font-semibold">Trazabilidad Biológica</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+            Sync Spring Core v3.3
+          </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Gestión de Inmunizaciones &amp; Vacunación</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Trazabilidad de lotes, registro de aplicaciones y control epidemiológico preventivo</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all shadow-sm" id="openWhatsAppBtn">
+<span class="material-symbols-outlined text-[18px] text-primary">chat</span>
+<span>Recordatorios (WhatsApp/SMS)</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">badge</span>
+<span>Pasaporte Europeo / Cartilla</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-all shadow-md" id="btnOpenNewVaccine">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Registrar Vacuna</span>
+</button>
+</div>
+</div>
+<!-- Metrics & KPIs Section -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Dosis Mes en Curso</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">vaccines</span>
+</div>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-on-surface">148</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">dosis</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-primary font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +14.2%
+          </span>
+<span>vs. mes anterior (129)</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-secondary-fixed/20 pointer-events-none blur-xl"></div>
+</div>
+<!-- KPI 2 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Próximos Refuerzos</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">event_repeat</span>
+</div>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-on-surface">34</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">programados</span>
+</div>
+<div class="mt-space-sm flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span>Próxima ventana de 30 días</span>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-surface-container-high/40 pointer-events-none blur-xl"></div>
+</div>
+<!-- KPI 3 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-error">Vencidos / En Mora</span>
+<div class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-error">7</span>
+<span class="font-label-lg text-label-lg text-on-error-container">pacientes</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">notification_important</span> Urgente contacto
+          </span>
+<button class="text-primary hover:underline font-label-sm text-label-sm font-medium">Ver lista</button>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Stock de Biológicos</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</div>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-on-surface">96%</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">operativo</span>
+</div>
+<div class="mt-space-sm flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>8 laboratorios certificados</span>
+<span class="font-semibold text-primary">MSD, Boehringer, Merial</span>
+</div>
+</div>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Status Filter -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Estado Epidemiológico</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs pl-space-md pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="statusFilter">
+<option value="all">Todos los estados</option>
+<option value="expiring_soon">Próximos a Vencer (7-30 días)</option>
+<option value="up_to_date">Al Día (Protegidos)</option>
+<option value="expired">Vencidos / Desprotegidos</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Species Filter -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Especie</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs pl-space-md pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="speciesFilter">
+<option value="all">Todas las especies</option>
+<option value="canine">Canino</option>
+<option value="feline">Felino</option>
+<option value="exotic">Exóticos</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Biological / Vaccine Vaccine Type Filter -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Tipo de Inmunógeno</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs pl-space-md pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all">
+<option value="all">Todos los antígenos</option>
+<option value="rabia">Rabia Monovalente</option>
+<option value="polivalente">Polivalente Heptavalente (DHPPi)</option>
+<option value="leucemia">Leucemia Felina (FeLV)</option>
+<option value="tos">Tos de las Perreras (KC)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Date Range Filter -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Rango de Aplicación</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs pl-space-md pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer" readonly="" type="text" value="01 Nov 2023 - 31 Dic 2024"/>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">calendar_month</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Pills & Row Count -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span>Filtrado rápido:</span>
+<button class="px-space-sm py-0.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm">Solo Urgencias</button>
+<button class="px-space-sm py-0.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm">Lotes Caducando</button>
+<button class="px-space-sm py-0.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm">Recordatorio Pendiente</button>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+          Mostrando <span class="font-semibold text-on-surface">4 registros clínicos</span> activos
+        </div>
+</div>
+</div>
+<!-- Main Vaccine Ledger / Spring Boot Vacuna.java Entity Binding Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md tracking-wider uppercase">
+<th class="py-space-sm px-space-md">Paciente &amp; Especie</th>
+<th class="py-space-sm px-space-md">Propietario &amp; Contacto</th>
+<th class="py-space-sm px-space-md">Vacuna &amp; Laboratorio</th>
+<th class="py-space-sm px-space-md">Lote / Vía</th>
+<th class="py-space-sm px-space-md">Fecha Aplicación</th>
+<th class="py-space-sm px-space-md">Próximo Refuerzo</th>
+<th class="py-space-sm px-space-md">Veterinario Actuante</th>
+<th class="py-space-sm px-space-md text-right">Acción Clínica</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-body-sm font-body-sm text-on-surface">
+<!-- Row 1: Rocky -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up portrait photograph of a golden Labrador retriever canine patient with healthy coat and alert brown eyes looking calmly into clinical camera in warm clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWDg_dLA4T9Ud9PUwCcSAm2h1CRFcPL_cb7fCvwvbmz8hbJ3mc3sIuNk0adFzIreotr3ZU4tHciAiTXW-C4amCqzcIeV4ojAkzHpWoU9czO8xd75dBZV8Te_8QWy2CPyY4tFD3aQY1pXHzYtIA09goHogo6rGVyu58wGH5m1gHGrnKygVIKKs3Vq_tItnI0m1-OwQE-v66JUn-LFhx7lx4Ra_KJqyshPgHbHwapWo"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Rocky</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Canino • Labrador (32 kg)</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-on-surface">Laura Gómez</span>
+<a class="text-primary hover:underline font-label-sm text-label-sm flex items-center gap-1" href="tel:+34600112233">
+<span class="material-symbols-outlined text-[13px]">phone</span> +34 600 11 22 33
+                  </a>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Rabia Anual</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Nobivac Rabies • MSD Animal Health</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-mono text-on-surface font-semibold">#NOB-8921-A</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Subcutánea (SC)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">20/11/2023</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Hace 11 meses</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 items-start">
+<span class="font-medium text-on-surface">20/11/2024</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">schedule</span> En 27 días
+                  </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Dra. E. Ramos</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Col. #28491</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">mark_chat_read</span> Enviado
+                  </span>
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-semibold transition-all">
+                    Reaplicar
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Luna -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait photography of a sleek seal point Siamese feline with vivid deep blue eyes resting in an immaculate veterinary clinical examination table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5vmAczkDwj2U4xG4MdBcAYx8k03tuYOgdEwmy7fdLOwgQ7prJi-jiW-bOhVqtGealulR1j5rzCmMzstqickeMkEY09qEmxT77kVni-7gHf2sRBUhz19ypvwLeXhhqFk1bY2fP3Zxq3jxFuYPWOvE4Wm8B2sRopzt5BGAls1tVDvDc_W_29qRFxWwM9qtBWM0bm340hDT_1Id3sKmFi_O6iv41xyLATOnEE_A9f8E"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Luna</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Felino • Siamés (4.2 kg)</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-on-surface">Carlos Méndez</span>
+<a class="text-primary hover:underline font-label-sm text-label-sm flex items-center gap-1" href="tel:+34611223344">
+<span class="material-symbols-outlined text-[13px]">phone</span> +34 611 22 33 44
+                  </a>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Trivalente Felina</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Purevax RCP • Boehringer</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-mono text-on-surface font-semibold">#PUR-4410-X</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Subcutánea (SC)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">15/10/2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Inmunizada reciente</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 items-start">
+<span class="font-medium text-on-surface">15/10/2025</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">verified</span> Al día (360 d)
+                  </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Dr. M. Torres</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Col. #31002</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px]">article</span> Certificado
+                  </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low hover:bg-surface-container text-primary font-label-sm text-label-sm font-medium transition-all">
+                    Ver Ficha
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Max -->
+<tr class="hover:bg-error-container/20 transition-colors bg-error-container/5">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up photograph of a noble German Shepherd canine dog with alert ears and warm expressive eyes sitting in a clean high-tech veterinary consultation room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjAv7x0eCaXYnvyMn4Oa20s65OzMsXGScgp4ZVNmuy9kvoDkHFOtCvdJ_g_vB8DUfRvvAf5N1kTUS96_IzKIBQqxrWSKbmiyjUUWAaqnMYps5Wz9dCxI4Nhe79DDPqUvixqEDWYyG_726iPvdCb2ejcxR9mzx2zSwWlswb0vqhcDF_VeEBBV4L5zDOO5UsCInVlbioGEMwMncu8EumeNsylWlcSiZ8MBCqR3xTW-A"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Max</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Canino • Pastor Alemán (38 kg)</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-on-surface">Ana Belén R.</span>
+<a class="text-error hover:underline font-label-sm text-label-sm flex items-center gap-1 font-semibold" href="tel:+34622334455">
+<span class="material-symbols-outlined text-[13px]">phone_in_talk</span> +34 622 33 44 55
+                  </a>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Polivalente Heptavalente</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Eurican • Merial Sanofi</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-mono text-on-surface font-semibold">#EUR-1120-C</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Subcutánea (SC)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">05/10/2023</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Caducado</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 items-start">
+<span class="font-medium text-error">05/10/2024</span>
+<span class="px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">error</span> Vencida (19 días)
+                  </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Dra. E. Ramos</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Col. #28491</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-error text-on-error hover:bg-error/90 font-label-sm text-label-sm font-semibold flex items-center gap-1 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[14px]">call</span> Llamar
+                  </button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold transition-all">
+                    Reagendar
+                  </button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Bella -->
+<tr class="hover:bg-surface-container-low/70 transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="High quality photography of a sweet European short hair domestic cat with green eyes and calico fur pattern looking tenderly sideways in clinical ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdOogI86c7M30u8gUpF54DyMFZs_2F6_nBjmLqh7XAOS3x6NzJQgCvhv_uiZIdHIAm5NwQU--b3WJ6tVbj91XsE13H_Zo1k_GPAOA37neU2QGe9-VCrQmXl26JjMTT_WeTGV4gDnz7_wiUGoEHYPVRXkeTJIlyDcZTQGICfRmlOpmOsMJZ1zqVY-m9LaxduRLrvYTxdlax57Z3iRdte-VFxo0FTw_lWd9Mxgqi4Oc"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Bella</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Felino • Común Europeo (3.8 kg)</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-on-surface">Roberto Díaz</span>
+<a class="text-primary hover:underline font-label-sm text-label-sm flex items-center gap-1" href="tel:+34655443322">
+<span class="material-symbols-outlined text-[13px]">phone</span> +34 655 44 33 22
+                  </a>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Leucemia Felina</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Fel-O-Vax • Zoetis</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-mono text-on-surface font-semibold">#FEL-7731-B</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Subcutánea (SC)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">01/06/2024</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">En ventana regular</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 items-start">
+<span class="font-medium text-on-surface">01/06/2025</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Al día (224 d)
+                  </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface font-medium">Dra. E. Ramos</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Col. #28491</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px]">inventory</span> Lote Info
+                  </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-low hover:bg-surface-container text-primary font-label-sm text-label-sm font-medium transition-all">
+                    Historial
+                  </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Metadata bar -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span>Trazabilidad de Cadena de Frío: <strong class="text-primary font-semibold">Sensores +3.8°C (Normal)</strong></span>
+<span class="text-outline-variant">•</span>
+<span>Cumplimiento Normativo Sanitario RD 109/1995</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="p-1 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-all">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="font-medium text-on-surface">Página 1 de 1</span>
+<button class="p-1 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-all">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- AI Diagnostic Copilot & Epidemiological Alert Synthesis -->
+<div class="rounded-xl p-space-md bg-gradient-to-r from-surface-container-low via-surface-container-lowest to-surface-container-high relative overflow-hidden shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm max-w-3xl">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Recomendación Epidemiológica Copiloto IA</span>
+<span class="px-space-xs py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm font-semibold">Alerta de Zona Activa</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Detectado incremento del 22% en casos de Traqueobronquitis Infecciosa Canina (Tos de Perreras) en el radio del distrito postal 28001. Se sugiere activar protocolo de recomendación preventiva de vacuna intranasal/oral a 18 pacientes caninos que asistirán a guarderías durante el próximo mes.
+          </p>
+</div>
+</div>
+<button class="shrink-0 px-space-md py-space-xs rounded-lg bg-tertiary-container hover:bg-tertiary text-on-tertiary font-label-lg text-label-lg font-semibold flex items-center gap-space-xs transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">send_and_archive</span>
+<span>Lanzar Campaña Preventiva</span>
+</button>
+</div>
+</div>
+<!-- Slide-over / Modal: Registro Rápido de Vacunación (Spring Boot Vacuna.java Form) -->
+<div class="fixed inset-0 z-50 flex justify-end bg-inverse-surface/40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none" id="modalVaccineRegister">
+<div class="w-full max-w-xl h-full bg-surface-container-lowest shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-out overflow-y-auto" id="modalPanel">
+<!-- Panel Header -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">vaccines</span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Registro Rápido de Inmunización</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Persistencia directa en entidad clínica `Vacuna.java`</span>
+</div>
+</div>
+<button class="p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" id="btnCloseModal">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Panel Body Form -->
+<form class="p-space-lg flex flex-col gap-space-md flex-1" id="vaccineForm">
+<!-- Mascota Selection & Auto-complete Owner -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Selección de Paciente *</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-low text-on-surface font-body-md text-body-md py-space-xs pl-space-md pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="selectPatient">
+<option data-chip="981098102934812" data-owner="Laura Gómez" data-phone="+34 600112233" data-species="Canino - Labrador" value="rocky">Rocky (Labrador - Chip #981098102934812)</option>
+<option data-chip="981098105551234" data-owner="Carlos Méndez" data-phone="+34 611223344" data-species="Felino - Siamés" value="luna">Luna (Siamés - Chip #981098105551234)</option>
+<option data-chip="981098107779900" data-owner="Ana Belén R." data-phone="+34 622334455" data-species="Canino - Pastor Alemán" value="max">Max (Pastor Alemán - Chip #981098107779900)</option>
+<option data-chip="981098103332211" data-owner="Roberto Díaz" data-phone="+34 655443322" data-species="Felino - Común Europeo" value="bella">Bella (Común Europeo - Chip #981098103332211)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">pets</span>
+</div>
+</div>
+<!-- Propietario Autocompletado (Read-Only Live Feedback) -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant tracking-wider">Tutor Vinculado (Sincronizado)</span>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface" id="previewOwner">Laura Gómez</span>
+<span class="font-label-sm text-label-sm text-primary font-medium" id="previewPhone">+34 600 11 22 33</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="previewDetails">Canino - Labrador • Microchip: 981098102934812</span>
+</div>
+<!-- Biológico Selection -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Inmunógeno / Vacuna *</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs px-space-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" id="selectBiologic">
+<option value="rabia">Nobivac Rabies (MSD)</option>
+<option value="dhppi">Eurican DHPPi2-L (Merial)</option>
+<option value="purevax">Purevax RCP FeLV (Boehringer)</option>
+<option value="kc">Versican Plus Bb Oral (Zoetis)</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Número de Lote *</label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs px-space-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary font-mono uppercase" id="inputBatch" type="text" value="NOB-8921-A"/>
+</div>
+</div>
+<!-- Caducidad de Lote & Vía de Administración -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Caducidad del Frasco</label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs px-space-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" type="date" value="2025-08-30"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Vía de Administración *</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs px-space-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+<option value="sc">Subcutánea (SC) - Región Interescapular</option>
+<option value="im">Intramuscular (IM) - Miembro Posterior</option>
+<option value="oral">Oral / Mucosa</option>
+<option value="in">Intranasal</option>
+</select>
+</div>
+</div>
+<!-- Fechas: Aplicación y Próximo Refuerzo Dinámico (+365 días) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Fecha de Aplicación</label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs px-space-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" id="dateApplication" type="date"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Próximo Refuerzo</label>
+<span class="font-label-sm text-label-sm text-primary font-semibold">+365 días auto</span>
+</div>
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs px-space-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" id="dateBooster" type="date"/>
+</div>
+</div>
+<!-- Veterinario Actuante -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Facultativo Colegiado Responsable</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm py-space-xs pl-space-md pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+<option value="elena">Dra. Elena Ramos — Mat. Colegial #28491 (En turno)</option>
+<option value="marcos">Dr. Marcos Torres — Mat. Colegial #31002</option>
+<option value="lucia">Dra. Lucía Soria — Mat. Colegial #29910</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[18px]">assignment_ind</span>
+</div>
+</div>
+<!-- Observaciones / Reacciones Adversas Previas -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg font-semibold text-on-surface">Observaciones Clínicas / Reacciones</label>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm p-space-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none" placeholder="Paciente afebril (38.4°C), sin historial de anafilaxia con adyuvantes de aluminio..." rows="2"></textarea>
+</div>
+<div class="flex items-center gap-2 mt-space-xs">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary focus:ring-primary" id="sendNotificationCheck" type="checkbox"/>
+<label class="font-label-md text-label-md text-on-surface" for="sendNotificationCheck">Enviar automáticamente confirmación y pasaporte PDF al WhatsApp del tutor</label>
+</div>
+</form>
+<!-- Panel Footer Action Buttons -->
+<div class="p-space-lg bg-surface-container-low flex items-center justify-end gap-space-sm sticky bottom-0 z-10">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all" id="btnCancelModal" type="button">
+          Cancelar
+        </button>
+<button class="px-space-lg py-space-xs rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center gap-space-xs transition-all shadow-md" id="btnSaveVaccine" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Registrar Inmunización</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notification Toast for Simulated Actions -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface shadow-2xl border-l-4 border-primary" id="toastNotification">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface" id="toastTitle">Acción Completada</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="toastDesc">Notificaciones enviadas vía WhatsApp Gateway.</span>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+    (function initVaccineModule() {
+      const modal = document.getElementById('modalVaccineRegister');
+      const modalPanel = document.getElementById('modalPanel');
+      const btnOpen = document.getElementById('btnOpenNewVaccine');
+      const btnClose = document.getElementById('btnCloseModal');
+      const btnCancel = document.getElementById('btnCancelModal');
+      const btnSave = document.getElementById('btnSaveVaccine');
+      const btnWhatsApp = document.getElementById('openWhatsAppBtn');
+
+      const selectPatient = document.getElementById('selectPatient');
+      const previewOwner = document.getElementById('previewOwner');
+      const previewPhone = document.getElementById('previewPhone');
+      const previewDetails = document.getElementById('previewDetails');
+      const dateApp = document.getElementById('dateApplication');
+      const dateBooster = document.getElementById('dateBooster');
+
+      const toast = document.getElementById('toastNotification');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastDesc = document.getElementById('toastDesc');
+
+      function showToast(title, desc) {
+        toastTitle.textContent = title;
+        toastDesc.textContent = desc;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0');
+        }, 3600);
+      }
+
+      function openModal() {
+        // Set default dates: today + 365 days
+        const today = new Date();
+        const nextYear = new Date();
+        nextYear.setDate(today.getDate() + 365);
+
+        dateApp.value = today.toISOString().split('T')[0];
+        dateBooster.value = nextYear.toISOString().split('T')[0];
+
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modalPanel.classList.remove('translate-x-full');
+      }
+
+      function closeModal() {
+        modalPanel.classList.add('translate-x-full');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      // Patient selection autocompletes tutor details
+      selectPatient.addEventListener('change', (e) => {
+        const selected = e.target.options[e.target.selectedIndex];
+        previewOwner.textContent = selected.getAttribute('data-owner');
+        previewPhone.textContent = selected.getAttribute('data-phone');
+        previewDetails.textContent = `${selected.getAttribute('data-species')} • Chip: ${selected.getAttribute('data-chip')}`;
+      });
+
+      // Recalculate booster automatically when application date shifts
+      dateApp.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const appDate = new Date(e.target.value);
+        const booster = new Date(appDate);
+        booster.setDate(booster.getDate() + 365);
+        dateBooster.value = booster.toISOString().split('T')[0];
+      });
+
+      btnOpen.addEventListener('click', openModal);
+      btnClose.addEventListener('click', closeModal);
+      btnCancel.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      btnSave.addEventListener('click', () => {
+        closeModal();
+        showToast('Inmunización Registrada', 'El lote y comprobante oficial han sido persistidos en Vacuna.java');
+      });
+
+      btnWhatsApp.addEventListener('click', () => {
+        showToast('Recordatorios Despachados', 'Se han enviado 34 recordatorios vía WhatsApp Twilio Business.');
+      });
+    })();
+  </script>
+</div></main></div></body></html>

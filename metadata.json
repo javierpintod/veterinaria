@@ -1,0 +1,6 @@
+{
+  "name": "VetCare Pro — Hospital Clínico Veterinario",
+  "description": "Plataforma integral de gestión clínica veterinaria con historial médico, vacunación, directorio de propietarios, facturación y copiloto clínico con IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

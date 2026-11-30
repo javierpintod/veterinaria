@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#89f5e7", "surface-dim": "#cbdbf5", "on-primary-container": "#a3faef", "surface-container": "#e5eeff", "tertiary-fixed": "#e1e0ff", "outline-variant": "#bdc9c6", "error-container": "#ffdad6", "primary": "#005c55", "on-tertiary-fixed-variant": "#2f2ebe", "on-primary-fixed-variant": "#00504a", "surface-container-high": "#dce9ff", "on-primary-fixed": "#00201d", "tertiary-container": "#5457e2", "on-tertiary": "#ffffff", "inverse-surface": "#213145", "secondary-fixed-dim": "#6bd8cb", "tertiary-fixed-dim": "#c0c1ff", "surface-bright": "#f8f9ff", "primary-fixed-dim": "#80d5cb", "tertiary": "#3b3bc9", "surface-container-low": "#eff4ff", "surface-container-lowest": "#ffffff", "surface-tint": "#006a63", "on-primary": "#ffffff", "background": "#f8f9ff", "secondary-container": "#86f2e4", "on-surface": "#0b1c30", "inverse-primary": "#80d5cb", "primary-fixed": "#9cf2e8", "on-surface-variant": "#3e4947", "on-secondary-fixed-variant": "#005049", "on-error": "#ffffff", "surface": "#f8f9ff", "on-tertiary-fixed": "#07006c", "secondary": "#006a61", "on-secondary-container": "#006f66", "on-secondary-fixed": "#00201d", "on-secondary": "#ffffff", "primary-container": "#0f766e", "surface-container-highest": "#d3e4fe", "inverse-on-surface": "#eaf1ff", "surface-variant": "#d3e4fe", "on-background": "#0b1c30", "error": "#ba1a1a", "outline": "#6e7977", "on-error-container": "#93000a", "on-tertiary-container": "#eae8ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-md": "1.5rem", "space-xl": "2rem", "space-sm": "0.5rem", "margin": "1rem", "gutter-lg": "2rem", "gutter": "1rem", "margin-lg": "2.5rem", "space-xs": "0.25rem", "margin-md": "2rem", "space-md": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "headline-sm": ["Plus Jakarta Sans"], "metric-display": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-xl": ["Plus Jakarta Sans"] }, "fontSize": { "headline-sm": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "600" }], "metric-display": ["1.875rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-lg-mobile": ["1.375rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-xl-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "headline-xl": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-lowest"><img alt="VetCare Pro Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAeVLussiAB_yHx0riVOBMgvH1HIfo7CAiriEJ9cCYfv3oL4q_i-VMiBlUGX159tYyYAbnKstl1ZhsjxOY-RNtmfvfdW2w0aqGWZsH-18R-vYw0p0Bt7wSPQtT0NMe0OX7ZauOVmIuPnIZMA3_N8wVQsCHYpuClcv17SdFik-7E0HrDZvy8_FpWaiOAAq4_ZVq-Ojwp37a3oKUOo_ZXNM41JFubrcIoyVb8PDhaZq4"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight">VetCare Pro</span><span class="font-label-sm text-label-sm text-on-surface-variant">Hospital Clínico Veterinario</span></div></div><div class="px-space-md py-space-sm"><div class="font-label-sm text-label-sm text-on-surface-variant uppercase px-space-sm py-space-xs font-semibold">Módulos Clínicos</div></div><nav class="flex flex-col gap-space-xs px-space-md" data-active-classes="bg-primary-container text-on-primary font-semibold shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Dashboard</span><span class="font-label-sm text-label-sm opacity-80 font-normal">KPIs &amp; Reporte Ejecutivo IA</span></div></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="ficha-clinica-pacientes" href="#"><span class="material-symbols-outlined text-[20px]">pets</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Ficha Clínica &amp; Pacientes</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Perfil, historial &amp; constantes</span></div></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="vacunacion-inmunizaciones" href="#"><span class="material-symbols-outlined text-[20px]">vaccines</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Vacunación &amp; Inmunizaciones</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Lotes, alertas &amp; calendario</span></div></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary font-semibold shadow-sm" data-path="directorio-de-propietarios" href="#"><span class="material-symbols-outlined text-[20px]">contact_page</span><div class="flex flex-col"><span class="font-label-lg text-label-lg leading-snug">Directorio Propietarios</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Clientes &amp; tutores vinculados</span></div></a></nav></div><div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-label-sm text-label-sm text-primary font-semibold">Abierto</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">Urgencias Activas</span></div><div class="flex flex-col gap-space-xs px-space-xs py-space-xs"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-secondary">database</span><span class="font-label-sm text-label-sm">PostgreSQL Online</span></div><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-primary">dns</span><span class="font-label-sm text-label-sm">Spring Boot 3.3 Core</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-gutter-lg flex items-center justify-between gap-space-md"><div class="flex-1 max-w-md relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-space-md py-space-xs bg-surface-container-low rounded-lg text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary font-body-sm text-body-sm transition-all" placeholder="Buscar por DNI, microchip o mascota..." type="text"/></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-primary text-on-primary px-space-md py-space-xs rounded-lg hover:bg-primary-container transition-all shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span class="font-label-lg text-label-lg">Nueva Consulta</span></button><button class="flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed px-space-md py-space-xs rounded-lg hover:bg-tertiary-fixed-dim transition-all" type="button"><span class="material-symbols-outlined text-[18px] text-tertiary">auto_awesome</span><span class="font-label-lg text-label-lg font-semibold">Copiloto IA</span></button><div class="relative flex items-center justify-center p-space-xs rounded-lg hover:bg-surface-container transition-colors cursor-pointer"><span class="material-symbols-outlined text-on-surface-variant">notifications</span><span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-error text-on-error font-label-sm text-[10px] flex items-center justify-center font-bold">3</span></div><div class="flex items-center gap-space-sm pl-space-sm border-l border-surface-container-high"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbAEoEa9R5uk-EQN7ueqCw6QdGRrnk-8LIly-1BXBTLrjrtXgOwZ6L2ZTohkRcLVaON50u9PvOgKGEMahjJhl9RjNw2wAzB1QZTUARZt2NRPtuVPE8OYp5BrXWv7n3KQNsCM0AJis_MZ-dvNhrhgXpAqzZGmP9V4AlbyKsd6YYrv1Yhe8ar8rcRJd-KlIOAZdMi-XL5xWCPCdjqDp8RG-1V_Cy_J7GRlOcM2P5FlE"/><div class="hidden xl:flex flex-col text-left"><span class="font-label-md text-label-md font-semibold text-on-surface leading-tight">Dra. Elena Ramos</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Mat. Col. #28491</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full px-gutter-lg py-space-md flex flex-col gap-space-lg">
+<!-- Header de Sección -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md uppercase tracking-wider font-semibold">
+<span class="material-symbols-outlined text-[16px]">folder_shared</span>
+<span>Módulo Propietario.java · Spring Data JPA</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-space-xs">
+          Directorio de Propietarios &amp; Familias
+        </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-3xl">
+          Administración integral de clientes, contactos legales, historial de consentimientos informados y mascotas vinculadas en relación 1:N.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-space-md py-space-xs rounded-lg transition-colors shadow-sm font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Filtros Avanzados</span>
+</button>
+<button class="flex items-center gap-space-xs bg-surface-container-low text-primary hover:bg-surface-container px-space-md py-space-xs rounded-lg transition-colors shadow-sm font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px]">file_upload</span>
+<span>Importar Base</span>
+</button>
+<button class="flex items-center gap-space-xs bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-lg shadow-sm transition-all font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Nuevo Propietario</span>
+</button>
+</div>
+</div>
+<!-- Barra de Búsqueda Omnicanal & Filtros JPA -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row items-center gap-space-sm w-full">
+<div class="relative flex-1 w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">manage_search</span>
+<input class="w-full pl-10 pr-space-md py-space-xs bg-surface-container-low rounded-lg text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest font-body-sm text-body-sm transition-all" id="ownerSearchInput" placeholder="Buscar por DNI/NIE, Nombre, Apellidos, Teléfono o Microchip de mascota..." type="text"/>
+</div>
+<div class="flex items-center gap-space-xs self-stretch md:self-auto">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs bg-primary-container text-on-primary rounded-lg font-label-md text-label-md shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+<span>Escanear Chip</span>
+</button>
+</div>
+</div>
+<!-- Quick Filter Chips -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs border-t-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-space-xs">Vistas Rápidas:</span>
+<button class="px-space-md py-0.5 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm flex items-center gap-1.5" type="button">
+<span>Todos</span>
+<span class="px-1.5 py-0.2 bg-on-primary/20 text-on-primary rounded-full text-[11px] font-semibold">482</span>
+</button>
+<button class="px-space-md py-0.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors flex items-center gap-1.5" type="button">
+<span>Con Citas Pendientes</span>
+<span class="px-1.5 py-0.2 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-[11px] font-semibold">28</span>
+</button>
+<button class="px-space-md py-0.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors flex items-center gap-1.5" type="button">
+<span>Mascotas Activas</span>
+<span class="px-1.5 py-0.2 bg-secondary-fixed text-on-secondary-fixed rounded-full text-[11px] font-semibold">614</span>
+</button>
+<button class="px-space-md py-0.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors flex items-center gap-1.5" type="button">
+<span>Inactivos</span>
+<span class="px-1.5 py-0.2 bg-surface-dim text-on-surface-variant rounded-full text-[11px] font-semibold">12</span>
+</button>
+</div>
+</div>
+<!-- Master-Detail 2-Column Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Columna Izquierda (45% -> 5 cols desktop) -->
+<div class="xl:col-span-5 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase font-semibold tracking-wider">
+            Listado de Titulares (4 seleccionados)
+          </span>
+<div class="flex items-center gap-1 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span>Alfabético</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm max-h-[780px] overflow-y-auto pr-1">
+<!-- Card 1: Seleccionada (Laura Gómez) -->
+<div class="cursor-pointer bg-surface-container-lowest p-space-md rounded-xl shadow-md transition-all relative overflow-hidden bg-gradient-to-r from-primary/5 via-surface-container-lowest to-surface-container-lowest">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Retrato fotográfico médico de perfil de una mujer joven sonriente con suéter beige claro, luz natural de clínica veterinaria cálida y moderna con fondo suave desenfocado" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWvwho-lGPdmevqwk06NyPKBp1HlSk2qxzAAJJRL0QbJ__IHBHQBUWlQ__o3_GvE6xcXuolaqWfzvACl6e_ZeTnXYl8r8xdnm9yxW0LQDzuainP7tpWZPDbypyOv2jzb5R68XyS6t8ceq1ZoGe-Y_oe38dLGuBN8szTi6sqwRsiS4CV6Urg9JtdsNyrJ38zkAMDDvn0lSe6NzWixPRCZR49gME7PixR3oql1LpxMA"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Laura Gómez</h3>
+<span class="material-symbols-outlined text-primary text-[18px]" title="Identidad Verificada">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DNI: 45892147X</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Activo
+              </span>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-wrap items-center gap-y-1 gap-x-space-md text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">call</span>
+<span class="font-mono text-[12px]">+34 600 112 233</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Madrid Centro</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">pets</span>
+<span class="font-semibold text-on-surface">2 Mascotas</span>
+</div>
+</div>
+<div class="mt-space-xs flex items-center justify-between text-on-surface-variant text-[11px] font-label-sm">
+<span>Última visita: 12 Sep 2024</span>
+<span class="text-primary font-semibold flex items-center gap-0.5">
+                Ver detalle
+                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+</div>
+<!-- Card 2: Carlos Méndez -->
+<div class="cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low p-space-md rounded-xl shadow-sm transition-all">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Retrato fotográfico realista de un hombre de 40 años con camisa verde bosque en una sala de espera veterinaria moderna con iluminación suave" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyES_GzOI8Z4ZDICC-A_GQz89dljmx4J-9H6DdvUOC_qzX0CEUfEEe7wDk-crPeYdtd42EmEbiU2_SGL3J0utvoS6Rp0fHYYMUN2OpEBUVGrCfaPyluJQZgZ4sODS_aGlme2fif80-s1sVeHO9lCdDje20-yRCVrgdGn8JUt0c423BonIaxcGjGhfhph6Y09gE7aE_X2zkp4ltKBrQ36y4lp15xB0IE_eBAUtPO5w"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Carlos Méndez</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DNI: 51204938Z</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Activo
+              </span>
+</div>
+<div class="mt-space-sm flex flex-wrap items-center gap-y-1 gap-x-space-md text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">call</span>
+<span class="font-mono text-[12px]">+34 611 223 344</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Pozuelo de Alarcón</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">pets</span>
+<span>1 Mascota (Thor)</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Ana Belén Rodríguez -->
+<div class="cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low p-space-md rounded-xl shadow-sm transition-all">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Retrato fotográfico de una clienta veterinaria elegante en tono cálido con luz natural suave de estudio clínico" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2O7iYTcaUYz4-3LKLGGmZq79Yy4dP85wMeB9eWyl6ky8pjKS9ncniT-_o52SdQilIGSJVCQtg4XW8jGSVqE0oXLG6GAhFdq3LFBrACUwDEnWMssjMqaOKutSCI4JOf_c_EseM4G6mkPJ_ggqapo0Chwl8ucBEoYbPghy7me_5hGlqtzUVBB07At48aUezfmdRJX_VqBtzmOCHGlXkexZZYMTFaGJ5YSH2mFusXwU"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Ana Belén Rodríguez</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DNI: 02849173M</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container font-semibold">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                Vacuna Vencida
+              </span>
+</div>
+<div class="mt-space-sm flex flex-wrap items-center gap-y-1 gap-x-space-md text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">call</span>
+<span class="font-mono text-[12px]">+34 677 889 900</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Las Rozas</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">pets</span>
+<span>3 Mascotas</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Miguel Ángel Soria -->
+<div class="cursor-pointer bg-surface-container-lowest hover:bg-surface-container-low p-space-md rounded-xl shadow-sm transition-all">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Fotografía de perfil de un hombre mayor con gafas leyendo en la recepción de la clínica veterinaria iluminación limpia y profesional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAST514UEwAKqr4bGeWZBoXVlGaGLSe3yrB5qBgaun82IO8ldpBah4X3yoU8PVV8KiGHjvwi-7NFIbp34dgBMnUYPLb4KBD_RZd1zptog4poanAtvALi9EXjqNLnZZauRDb1C15nSUpmQrzGwPIaRC7kiiq6-1rh5pTm2UaeCzE7wfxemUkLaA-Bqd9H5vqx_Ss-J4BuMwY7rn_6_utTd5OqYsJw6KuSMJrmwrojck"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">Miguel Ángel Soria</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DNI: 78912345K</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Activo
+              </span>
+</div>
+<div class="mt-space-sm flex flex-wrap items-center gap-y-1 gap-x-space-md text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">call</span>
+<span class="font-mono text-[12px]">+34 622 334 455</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Madrid (Chamberí)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">pets</span>
+<span>1 Mascota (Luna)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Paginador compacto -->
+<div class="flex items-center justify-between px-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span>Mostrando 1 - 4 de 482 registros</span>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<span class="font-semibold text-on-surface px-1">Pág 1</span>
+<button class="p-1 rounded hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Columna Derecha (55% -> 7 cols desktop) Ficha Detallada -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Tarjeta Principal del Titular Seleccionado -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md pb-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 shadow-md">
+<img class="w-full h-full object-cover" data-alt="Primer plano nítido de Laura Gómez en el consultorio veterinario, sonriente, retrato contemporáneo de calidad médica" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBha4vC0nlDZCEAitpAg8rZe2snagn-cMQVhraygRHu29GyVNP8OQQLi6lR5pHX6O5DicOJRIq5QnHPYQJkEMpKYclB7cUv-Jsh0k32UN2HhC7kUBy8CmWOXxMOkzZ5O2Gwlkg3RUX2LsnY4H1TE1XFsp0UlRqLMjueA-qAkct6BuZ7xf0ek8Z8FCOnwmkga2k5ESsxATyoy_QPtl4zTw6DS6Hif0_Pfwy91Q_Y8MQ"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Laura Gómez Santillana</h2>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold">Titular Principal</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Cliente desde Marzo 2021 · ID Cliente: #CLI-84912</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end sm:self-auto">
+<button class="flex items-center gap-1 px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Editar Ficha</span>
+</button>
+<button class="p-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Cuadrícula de Contacto & Legal -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-sm p-space-md bg-surface-container-low rounded-xl">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Documento Legal</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">badge</span>
+<span class="font-mono font-semibold text-on-surface text-body-sm">45892147X (DNI)</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Teléfono Principal</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">call</span>
+<span class="font-mono text-on-surface text-body-sm">+34 600 112 233</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Correo Electrónico</span>
+<div class="flex items-center gap-1 mt-0.5 truncate">
+<span class="material-symbols-outlined text-[16px] text-secondary">mark_email_read</span>
+<span class="text-on-surface text-body-sm truncate">laura.gomez@example.com</span>
+</div>
+</div>
+<div class="flex flex-col sm:col-span-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Dirección de Residencia</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-outline">home_pin</span>
+<span class="text-on-surface text-body-sm">Calle Mayor 45, 3ºB, 28013 Madrid</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Consentimiento RGPD</span>
+<div class="flex items-center gap-1 mt-0.5 text-primary font-semibold text-body-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Firmado Digitalmente</span>
+</div>
+</div>
+</div>
+<!-- Nota Operativa & Delegación -->
+<div class="flex items-start gap-space-sm p-space-sm bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-tertiary text-[20px] mt-0.5">info</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Autorizaciones y Observaciones Legales:</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                “Autoriza explícitamente a su hijo Marcos Méndez Gómez para traer a las mascotas a revisiones, recoger medicamentos y firmar altas médicas ordinarias.”
+              </p>
+</div>
+</div>
+</div>
+<!-- Sección Mascotas Registradas (1:N Entity Relationship) -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">pets</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+                Mascotas Asociadas a la Titular (2)
+              </h3>
+</div>
+<button class="flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Vincular Nueva Mascota</span>
+</button>
+</div>
+<!-- Grid de Mascotas -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Mini-Card Mascota 1: Rocky -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-md relative overflow-hidden">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Retrato veterinario de estudio de un perro Labrador Retriever dorado con ojos amigables e inteligentes, collar verde azulado suave, fondo luminoso y limpio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAua0N2F_pVuVSyKrbpSdkDPAkoaG2-yOKgQAfHvmgI_TdYkDhLAAlst35_DJDRWKTWAy1JbJFv2eF0K2TXUW-ihZFARO3QhzIXUdTLOhQ6EDTmmyjcWRyRPlxD0JlaWuvNE1jDeeFT8moTU0g9sTMSBJWz2o4N2Veg-PLSOHyBwpGObViCnMOThj7E1t0xJbKo87nLO4QIyjbaWZzEhy1M5HFYy1fsu9uQgYXtiZE"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Rocky</h4>
+<span class="px-2 py-0.2 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed">Canino</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Labrador Retriever · 3 años</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-primary" title="Estado: Saludable"></span>
+</div>
+<!-- Detalle Clínico Rápido -->
+<div class="grid grid-cols-2 gap-space-xs p-space-xs bg-surface-container-low rounded-lg text-body-sm font-body-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Microchip ID:</span>
+<span class="font-mono text-[11px] font-semibold text-on-surface truncate">981098123456789</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Peso Actual:</span>
+<span class="font-semibold text-on-surface">28.50 kg</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-[12px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">event_available</span>
+<span>Próx. Chequeo Anual: 15 Oct 2024</span>
+</div>
+</div>
+<!-- Acciones Mascota -->
+<div class="flex items-center gap-space-xs pt-space-xs border-t-0">
+<button class="flex-1 py-1 px-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center justify-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">clinical_notes</span>
+<span>Historial</span>
+</button>
+<button class="py-1 px-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" title="Nueva Consulta" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">add_task</span>
+</button>
+<button class="py-1 px-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" title="Descargar Cartilla Oficial" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">badge</span>
+</button>
+</div>
+</div>
+<!-- Mini-Card Mascota 2: Mimi -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-md relative overflow-hidden">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Retrato fotográfico médico de un gato Europeo Común atigrado gris con ojos verdes brillantes sentado pacíficamente en una mesa clínica limpia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMfcYdKLsa_FRY1StYPE92P5EFpvJOFvBmm2seEugh4vkDS9fUFWQ1ok0yyKk2wIQqNf8iW2Is4H4rkIrI0jF7u48WWqWiMTy2D1trzFYjmubFS8X8SvM2gmvePRE5g7rmgN3l-_Ie1MnGQHJ19fsn0uKBgrmN_0mk0HP2eN6pDU_krqMIpnN0bc-7u1Jj7tsxBjIq6-hNl8jWtF9WxACwWVHh2M_g2Yx3ZQU5TRc"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Mimi</h4>
+<span class="px-2 py-0.2 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed">Felino</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Europeo Común · 2 años</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-primary" title="Estado: Saludable"></span>
+</div>
+<!-- Detalle Clínico Rápido -->
+<div class="grid grid-cols-2 gap-space-xs p-space-xs bg-surface-container-low rounded-lg text-body-sm font-body-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Microchip ID:</span>
+<span class="font-mono text-[11px] font-semibold text-on-surface truncate">981098998877665</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Esterilizada / Peso:</span>
+<span class="font-semibold text-on-surface">Sí · 3.80 kg</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-[12px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">event_available</span>
+<span>Próx. Desparasitación: 02 Nov 2024</span>
+</div>
+</div>
+<!-- Acciones Mascota -->
+<div class="flex items-center gap-space-xs pt-space-xs border-t-0">
+<button class="flex-1 py-1 px-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center justify-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">clinical_notes</span>
+<span>Historial</span>
+</button>
+<button class="py-1 px-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" title="Nueva Consulta" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">add_task</span>
+</button>
+<button class="py-1 px-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" title="Descargar Cartilla Oficial" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">badge</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Historial de Actividad & Facturación Reciente -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">receipt_long</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+                Actividad Reciente &amp; Facturación
+              </h3>
+</div>
+<a class="font-label-md text-label-md text-primary font-semibold hover:underline" href="#">Ver Historial Financiero Completo</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Evento 1 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">medical_services</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Consulta General &amp; Tratamiento Gastroenteritis</span>
+<span class="px-1.5 py-0.2 rounded text-[11px] font-semibold bg-surface-container-highest text-on-surface">Rocky</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">12/09/2024 · Dra. Elena Ramos · Factura #FAC-2024-0981</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface font-mono">65,00 €</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                  Pagado
+                </span>
+</div>
+</div>
+<!-- Evento 2 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">vaccines</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">Vacunación Antirrábica Anual + Cartilla</span>
+<span class="px-1.5 py-0.2 rounded text-[11px] font-semibold bg-surface-container-highest text-on-surface">Rocky</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">20/11/2023 · Dr. Carlos Valls · Factura #FAC-2023-4521</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface font-mono">35,00 €</span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                  Pagado
+                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Barra Inferior de Acciones Rápidas del Propietario -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+<span>Acciones Rápidas para Laura Gómez:</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-md py-space-xs rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors shadow-sm font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Registrar Mascota</span>
+</button>
+<button class="flex items-center gap-1 px-space-md py-space-xs rounded-lg bg-surface-container-lowest hover:bg-surface-container text-primary font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">chat</span>
+<span>WhatsApp / Recordatorio</span>
+</button>
+<button class="flex items-center gap-1 px-space-md py-space-xs rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">contact_phone</span>
+<span>Editar Contacto</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Micro-interacción: filtro de búsqueda visual rápido
+    document.getElementById('ownerSearchInput')?.addEventListener('keyup', function(e) {
+      const term = e.target.value.toLowerCase();
+      const listItems = document.querySelectorAll('.xl\\:col-span-5 > div:nth-child(2) > div');
+      listItems.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        if (text.includes(term)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</div></main></div></body></html>

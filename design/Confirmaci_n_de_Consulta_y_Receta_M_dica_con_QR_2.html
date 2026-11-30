@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#d3e4fe", "error-container": "#ffdad6", "inverse-surface": "#213145", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#00504a", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#6bd8cb", "secondary": "#006a61", "surface-container": "#e5eeff", "on-primary-container": "#a3faef", "surface-bright": "#f8f9ff", "primary-fixed": "#9cf2e8", "on-primary": "#ffffff", "tertiary-fixed": "#e1e0ff", "surface-dim": "#cbdbf5", "surface-container-low": "#eff4ff", "inverse-primary": "#80d5cb", "secondary-container": "#86f2e4", "primary-container": "#0f766e", "on-surface": "#0b1c30", "on-surface-variant": "#3e4947", "on-primary-fixed": "#00201d", "background": "#f8f9ff", "tertiary": "#3b3bc9", "on-secondary-fixed-variant": "#005049", "on-tertiary-fixed": "#07006c", "primary-fixed-dim": "#80d5cb", "surface-container-highest": "#d3e4fe", "surface-container-high": "#dce9ff", "on-error-container": "#93000a", "on-error": "#ffffff", "outline-variant": "#bdc9c6", "on-tertiary-container": "#eae8ff", "tertiary-container": "#5457e2", "surface-tint": "#006a63", "on-tertiary-fixed-variant": "#2f2ebe", "on-secondary-fixed": "#00201d", "error": "#ba1a1a", "on-secondary": "#ffffff", "inverse-on-surface": "#eaf1ff", "on-secondary-container": "#006f66", "surface": "#f8f9ff", "on-background": "#0b1c30", "tertiary-fixed-dim": "#c0c1ff", "secondary-fixed": "#89f5e7", "outline": "#6e7977", "primary": "#005c55" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "margin-md": "2rem", "margin": "1rem", "gutter": "1rem", "margin-lg": "2.5rem", "gutter-md": "1.5rem", "space-sm": "0.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter-lg": "2rem", "space-md": "1rem" }, "fontFamily": { "label-md": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "metric-display": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "body-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "headline-xl": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "700" }], "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "600" }], "metric-display": ["1.875rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["1.375rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-sm": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">local_hospital</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight font-bold">VetCare Pro</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Hospital Clínico Veterinario</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-sm"><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart_4_bars</span><div class="flex flex-col text-left"><span class="font-medium">Dashboard</span><span class="font-label-sm text-label-sm opacity-80 font-normal">KPIs &amp; Reporte Ejecutivo IA</span></div></a><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ficha-clinica-pacientes" href="#"><span class="material-symbols-outlined text-[20px]">pets</span><div class="flex flex-col text-left"><span class="font-medium">Ficha Clínica &amp; Pacientes</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Perfil, historial &amp; constantes</span></div></a><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="vacunacion-inmunizaciones" href="#"><span class="material-symbols-outlined text-[20px]">vaccines</span><div class="flex flex-col text-left"><span class="font-medium">Vacunación &amp; Inmunizaciones</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Lotes, alertas &amp; calendario</span></div></a><a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="directorio-propietarios" href="#"><span class="material-symbols-outlined text-[20px]">supervisor_account</span><div class="flex flex-col text-left"><span class="font-medium">Directorio Propietarios</span><span class="font-label-sm text-label-sm opacity-80 font-normal">Clientes &amp; tutores vinculados</span></div></a></nav></div><div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/30"><div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold">Abierto - Urgencias Activas</span></div><span class="material-symbols-outlined text-secondary text-[16px]">emergency</span></div><div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface-variant text-[16px]">database</span><span class="font-label-sm text-label-sm text-on-surface-variant">PostgreSQL Online</span></div><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></div><div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-lowest shadow-sm"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-on-surface-variant text-[16px]">memory</span><span class="font-label-sm text-label-sm text-on-surface-variant">Spring Boot 3.3 Core</span></div><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="relative flex-1 max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Buscar por DNI, microchip o mascota..." type="text"/></div><div class="flex items-center gap-4"><button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-tertiary-container text-on-tertiary-container font-label-md text-label-md font-semibold hover:opacity-95 shadow-sm transition-all" type="button"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span>Copiloto IA</span></button><button class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container shadow-sm transition-all" type="button"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>+ Nueva Consulta</span></button><button class="relative p-2 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-4 h-4 bg-error text-on-error rounded-full font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></button><div class="h-6 w-px bg-outline-variant/30"></div><div class="flex items-center gap-3"><div class="flex flex-col text-right"><span class="font-label-md text-label-md font-bold text-on-surface">Dra. Elena Ramos</span><span class="font-label-sm text-label-sm text-on-surface-variant">Mat. Col. #28491</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)] p-8"><div class="flex flex-col w-full">
+<!-- Breadcrumbs & Status Bar -->
+<div class="flex items-center justify-between mb-4">
+<nav class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="hover:text-primary transition-colors cursor-pointer">Pacientes Caninos</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-semibold text-on-surface hover:text-primary transition-colors cursor-pointer">Rocky (HC-2024-0892)</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Consultas</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-medium">#CS-2024-1082 (Finalizada)</span>
+</nav>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+        Sincronizado con Presvet
+      </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">24 Oct 2024 · 18:45:12 CEST</span>
+</div>
+</div>
+<!-- Banner de Confirmación Exitosa -->
+<div class="relative overflow-hidden rounded-xl bg-primary text-on-primary p-6 shadow-md mb-8">
+<div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[200px]">check_circle</span>
+</div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest/20 backdrop-blur-md flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[28px] text-primary-fixed">verified</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary">
+              Consulta Registrada con Éxito en Historial Clínico
+            </h1>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold tracking-wider uppercase">
+              ID #CS-2024-1082
+            </span>
+</div>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+            Datos persistidos en PostgreSQL vía Spring Boot JPA a las 18:45 h. Constantes fisiológicas validadas, diagnóstico diferencial guardado y receta oficial homologada.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest/15 hover:bg-surface-container-lowest/25 text-on-primary font-label-lg text-label-lg font-semibold transition-all backdrop-blur-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_shared</span>
+<span>Ver Ficha de Rocky</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg font-bold shadow-sm hover:brightness-105 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Nueva Consulta</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contenido Principal: Grid 60% / 40% -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+<!-- COLUMNA IZQUIERDA (60%): Documento Oficial A4 / Receta Médica -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Previsualización de Documento Oficial A4</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2.5 py-1 rounded-md">
+          Página 1 de 1 · Formato Colegial Estándar
+        </span>
+</div>
+<!-- Receta Paper Sheet -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 sm:p-10 flex flex-col justify-between min-h-[900px]">
+<!-- Watermark / Microprint Background Decorative Effect -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface-container-low/20 to-transparent pointer-events-none rounded-xl"></div>
+<div class="absolute top-6 right-8 text-outline-variant/40 font-mono text-[9px] tracking-widest uppercase select-none pointer-events-none">
+          SECURE CLINICAL RECORD · RD 666/2023 · VAL-ID-882193
+        </div>
+<div class="flex flex-col gap-6 relative z-10">
+<!-- Encabezado Oficial -->
+<div class="flex flex-col sm:flex-row sm:items-start justify-between pb-6 gap-4 bg-surface-container-low/50 p-4 rounded-lg">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-on-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]">local_hospital</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-primary leading-tight">VetCare Pro</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Hospital Clínico Veterinario de Referencia</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-relaxed mt-0.5">
+                  C/ Sagasta 24, 28004 Madrid · Registro DGS: MAD-8821<br/>
+                  Tel: +34 91 555 0192 · urgencias@vetcarepro.es
+                </span>
+</div>
+</div>
+<div class="flex flex-col sm:text-right">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold text-secondary">
+                Receta Veterinaria Oficial
+              </span>
+<span class="font-mono text-body-sm text-body-sm font-bold text-on-surface mt-0.5">
+                REC-2024-ES-882193-VET
+              </span>
+<div class="mt-2 text-[11px] font-body-sm text-on-surface-variant flex flex-col sm:items-end">
+<span><strong>Emisión:</strong> 24/10/2024</span>
+<span class="text-error font-medium"><strong>Válida hasta:</strong> 03/11/2024 (10 días)</span>
+</div>
+</div>
+</div>
+<!-- Bloque: Datos del Prescriptor y Paciente / Tutor -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Prescriptor -->
+<div class="bg-surface-container-low p-4 rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">stethoscope</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Facultativo Prescriptor</span>
+</div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">Dra. Elena Ramos</p>
+<div class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+<span>Col. Oficial Veterinarios de Madrid <strong>Nº 28491</strong></span><br/>
+<span>Especialidad: <strong>Medicina Interna Canina</strong></span>
+</div>
+</div>
+<!-- Tutor Responsable -->
+<div class="bg-surface-container-low p-4 rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Tutor / Responsable Legal</span>
+</div>
+<p class="font-label-lg text-label-lg font-bold text-on-surface">Laura Gómez Santillana</p>
+<div class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+<span>DNI / NIF: <strong>45892147X</strong></span><br/>
+<span>Teléfono de contacto: <strong>+34 600 112 233</strong></span>
+</div>
+</div>
+</div>
+<!-- Bloque Paciente & Diagnóstico -->
+<div class="bg-surface-container-high/40 p-4 rounded-lg flex flex-col gap-2.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">pets</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Ficha Paciente:</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Rocky</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">Canino · Labrador Retriever</span>
+</div>
+<div class="text-[11px] font-mono text-on-surface-variant">
+                Microchip: <strong>981098123456789</strong>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-4 text-body-sm font-body-sm text-on-surface-variant pt-1">
+<span>Sexo: <strong class="text-on-surface">Macho (Castrado)</strong></span>
+<span>•</span>
+<span>Edad: <strong class="text-on-surface">3 años</strong></span>
+<span>•</span>
+<span>Peso Vivo: <strong class="text-on-surface">28.30 kg</strong></span>
+<span>•</span>
+<span>Tª: <strong class="text-on-surface">38.4 ºC</strong></span>
+</div>
+<div class="mt-1 p-2.5 bg-surface-container-lowest rounded-md flex items-start gap-2 shadow-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">clinical_notes</span>
+<div class="text-body-sm font-body-sm text-on-surface leading-tight">
+<span class="font-bold">Juicio Diagnóstico:</span> Gastroenteritis aguda de origen dietético en resolución favorable (<span class="font-mono text-[11px] font-bold text-primary">CIE-Vet: K52.9</span>).
+              </div>
+</div>
+</div>
+<!-- Cuerpo de Prescripción Farmacológica (Rp.) -->
+<div class="flex flex-col gap-3 mt-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-serif italic text-primary font-bold">Rp.</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-on-surface-variant">Prescripción y Posología Detallada</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Dispensación Única</span>
+</div>
+<!-- Fármaco 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm flex flex-col gap-2">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">
+                    1. FortiFlora Canine Probiotic (Purina Pro Plan Veterinary Diets)
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+                    Suplemento simbiótico / Estabilizador de la flora intestinal · Envase x 30 sobres
+                  </span>
+</div>
+<span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shrink-0">
+                  Cant: 1 envase
+                </span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface leading-relaxed">
+<strong class="text-secondary">Posología:</strong> Administrar <strong class="text-primary">1 sobre al día</strong> mezclado de forma homogénea sobre la comida durante <strong>10 días continuos</strong>. Vía Oral.
+              </div>
+</div>
+<!-- Fármaco 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm flex flex-col gap-2">
+<div class="flex items-start justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">
+                    2. Hill's Prescription Diet i/d Digestive Care Canine
+                  </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+                    Alimento dietético completo altamente digestible · Bolsa 4.0 kg
+                  </span>
+</div>
+<span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shrink-0">
+                  Cant: 1 unidad
+                </span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface leading-relaxed">
+<strong class="text-secondary">Posología:</strong> Ración calculada para peso 28.3 kg: <strong class="text-primary">320g diarios repartidos en 2 tomas</strong> (160g mañana / 160g noche). Mantener agua fresca a libre disposición en todo momento.
+              </div>
+</div>
+<!-- Instrucción Complementaria -->
+<div class="p-3 bg-surface-container-high/40 rounded-lg flex items-center gap-2.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">info</span>
+<span><strong>Pauta Adicional:</strong> Suspensión definitiva del tratamiento con Omeprazol tras remisión sintomática completa y consistencia fecal grado 2-3 en escala Bristol-Vet.</span>
+</div>
+</div>
+<!-- Verificación Criptográfica y Firma Electrónica -->
+<div class="mt-4 pt-4 bg-surface-container-low p-4 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+<!-- QR SVG Code Oficial -->
+<div class="flex items-center gap-4">
+<div class="p-2 bg-surface-container-lowest rounded-lg shadow-sm shrink-0">
+<svg class="w-24 h-24 text-on-surface" fill="none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<!-- QR Finder Pattern Top Left -->
+<rect fill="currentColor" height="26" width="26" x="5" y="5"></rect>
+<rect fill="white" height="18" width="18" x="9" y="9"></rect>
+<rect fill="currentColor" height="10" width="10" x="13" y="13"></rect>
+<!-- QR Finder Pattern Top Right -->
+<rect fill="currentColor" height="26" width="26" x="69" y="5"></rect>
+<rect fill="white" height="18" width="18" x="73" y="9"></rect>
+<rect fill="currentColor" height="10" width="10" x="77" y="13"></rect>
+<!-- QR Finder Pattern Bottom Left -->
+<rect fill="currentColor" height="26" width="26" x="5" y="69"></rect>
+<rect fill="white" height="18" width="18" x="9" y="73"></rect>
+<rect fill="currentColor" height="10" width="10" x="13" y="77"></rect>
+<!-- Data Dots & Alignment Patterns -->
+<rect fill="currentColor" height="6" width="6" x="36" y="8"></rect>
+<rect fill="currentColor" height="6" width="6" x="46" y="8"></rect>
+<rect fill="currentColor" height="6" width="6" x="56" y="8"></rect>
+<rect fill="currentColor" height="6" width="6" x="36" y="18"></rect>
+<rect fill="currentColor" height="6" width="6" x="46" y="24"></rect>
+<rect fill="currentColor" height="6" width="6" x="8" y="36"></rect>
+<rect fill="currentColor" height="6" width="6" x="18" y="42"></rect>
+<rect fill="currentColor" height="6" width="6" x="24" y="50"></rect>
+<rect fill="currentColor" height="6" width="6" x="36" y="36"></rect>
+<rect fill="currentColor" height="6" width="12" x="44" y="36"></rect>
+<rect fill="currentColor" height="6" width="6" x="60" y="36"></rect>
+<rect fill="currentColor" height="6" width="6" x="72" y="36"></rect>
+<rect fill="currentColor" height="6" width="6" x="84" y="44"></rect>
+<rect fill="currentColor" height="8" width="8" x="36" y="48"></rect>
+<rect fill="currentColor" height="8" width="8" x="50" y="48"></rect>
+<rect fill="currentColor" height="8" width="8" x="64" y="48"></rect>
+<rect fill="currentColor" height="6" width="6" x="78" y="56"></rect>
+<rect fill="currentColor" height="6" width="6" x="36" y="62"></rect>
+<rect fill="currentColor" height="6" width="6" x="48" y="62"></rect>
+<rect fill="currentColor" height="6" width="6" x="60" y="62"></rect>
+<rect fill="currentColor" height="6" width="6" x="70" y="68"></rect>
+<rect fill="currentColor" height="6" width="6" x="84" y="76"></rect>
+<rect fill="currentColor" height="6" width="6" x="36" y="76"></rect>
+<rect fill="currentColor" height="6" width="8" x="46" y="82"></rect>
+<rect fill="currentColor" height="8" width="6" x="62" y="80"></rect>
+<rect fill="currentColor" height="6" width="8" x="76" y="86"></rect>
+</svg>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm font-bold text-on-surface uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">qr_code_scanner</span>
+                  Verificación Criptográfica QR
+                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight mt-1 max-w-[210px]">
+                  Escanee para autenticar en el <strong>Consejo General de Colegios Veterinarios (COLVET)</strong>.
+                </span>
+<span class="font-mono text-[10px] text-primary mt-1 font-semibold break-all">
+                  SHA-256: 4f7d2b810e41c9a87d...
+                </span>
+</div>
+</div>
+<!-- Firma Digital -->
+<div class="flex flex-col sm:items-end text-left sm:text-right">
+<div class="inline-flex items-center gap-1 text-primary text-[12px] font-semibold bg-surface-container-highest px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Firma Electrónica Avanzada</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-serif italic text-primary mt-1">Dra. Elena Ramos</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px] max-w-[220px] leading-tight mt-0.5">
+                Certificado cualificado ACAVET / FNMT<br/>
+                Timestamp: 24/10/2024 18:45:12 CEST
+              </p>
+</div>
+</div>
+</div>
+<!-- Pie de Página Normativo Legal -->
+<div class="mt-6 pt-3 bg-surface-container-lowest text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[10px] leading-relaxed">
+            Documento homologado conforme al <strong>Real Decreto 666/2023</strong> de medicamentos veterinarios y normativa de trazabilidad europea. Ejemplar válido para dispensación única en farmacia comunitaria o centro dispensador autorizado dentro del territorio nacional.
+          </p>
+</div>
+</div>
+</div>
+<!-- COLUMNA DERECHA (40%): Panel de Gestión, Descarga y Envío Multicanal -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Tarjeta 1: Acciones Principales de Receta -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between pb-3 bg-surface-container-high/40 p-3 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">print_connect</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Emisión &amp; Descarga</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-secondary bg-secondary-container px-2 py-0.5 rounded">
+            Firmado OK
+          </span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Botón Primario PDF -->
+<button class="w-full flex items-center justify-between px-5 py-3.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-md transition-all group" type="button">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+<div class="flex flex-col text-left">
+<span>Descargar Receta PDF Oficial</span>
+<span class="font-body-sm text-body-sm text-on-primary-container text-[11px] font-normal">Documento PDF/A con firma digital incrustada</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-on-primary/20 text-on-primary font-label-sm text-label-sm">
+              245 KB
+            </span>
+</button>
+<!-- Botón Secundario Imprimir -->
+<button class="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-all" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">print</span>
+<span>Imprimir en Box de Consulta</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span>Box 2 (Membretado)</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</span>
+</button>
+</div>
+</div>
+<!-- Tarjeta 2: Envío Inmediato al Tutor (Laura Gómez) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">send</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Envío Digital al Tutor</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Laura Gómez</span>
+</div>
+<!-- Opción WhatsApp -->
+<div class="p-4 rounded-lg bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Enviar por WhatsApp</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">+34 600 112 233 (Móvil Principal)</span>
+</div>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary mt-1"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">
+            Mensaje instantáneo con enlace cifrado a la receta, código QR legible directamente en farmacia y posología resumida.
+          </p>
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md font-bold transition-all shadow-sm" id="btn-whatsapp" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span id="btn-whatsapp-text">Enviar Receta y QR por WhatsApp</span>
+</button>
+</div>
+<!-- Opción Email -->
+<div class="p-4 rounded-lg bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Copia Digital vía Correo Electrónico</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">laura.gomez@example.com</span>
+</div>
+</div>
+<label class="flex items-center gap-2 cursor-pointer mt-1">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Incluir recordatorio de posología para Google / Apple Calendar</span>
+</label>
+<button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-surface-container-highest hover:bg-surface-variant text-on-surface font-label-md text-label-md font-semibold transition-all" id="btn-email" type="button">
+<span class="material-symbols-outlined text-[18px]">send_time_extension</span>
+<span id="btn-email-text">Enviar a Email del Tutor</span>
+</button>
+</div>
+</div>
+<!-- Tarjeta 3: Cumplimiento Normativo RD 666/2023 -->
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-3 shadow-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">Certificación &amp; Trazabilidad</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold">
+            RD 666/2023
+          </span>
+</div>
+<div class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface-variant text-[12px] leading-relaxed">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0 mt-0.5">check</span>
+<span><strong>Interoperabilidad Farmacéutica:</strong> Válida en todas las farmacias del territorio nacional y dispensarios autorizados.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0 mt-0.5">check</span>
+<span><strong>Trazabilidad Estatal:</strong> Registrada automáticamente en plataforma de receta electrónica veterinaria y nodo PRESVET.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0 mt-0.5">check</span>
+<span><strong>Inmutabilidad:</strong> Documento sellado en frío con hash criptográfico y no modificable.</span>
+</div>
+</div>
+</div>
+<!-- Tarjeta 4: Próximos Pasos en Clínica -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">queue</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Siguientes Pasos de la Jornada</span>
+</div>
+<!-- Siguiente Paciente -->
+<div class="p-3.5 rounded-lg bg-surface-container-low flex items-center justify-between gap-3 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">
+              LU
+            </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface group-hover:text-primary transition-colors">Luna (HC-2024-0311)</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">Felino</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">En Sala de Espera · Cita Vacunación Rabia (19:00 h)</span>
+</div>
+</div>
+<button class="p-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+</div>
+<div class="flex items-center justify-between pt-2">
+<a class="inline-flex items-center gap-1.5 font-label-md text-label-md text-primary font-bold hover:underline" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Volver a la Ficha de Rocky</span>
+</a>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface" href="#">
+<span>Ver historial de recetas</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interactions for button feedback
+  document.getElementById('btn-whatsapp')?.addEventListener('click', function() {
+    const textSpan = document.getElementById('btn-whatsapp-text');
+    const originalText = textSpan.innerText;
+    textSpan.innerText = 'Enviando a Laura Gómez...';
+    setTimeout(() => {
+      textSpan.innerText = '¡Enviado con Éxito (18:45)!';
+      this.classList.remove('bg-secondary');
+      this.classList.add('bg-primary');
+      setTimeout(() => {
+        textSpan.innerText = originalText;
+        this.classList.remove('bg-primary');
+        this.classList.add('bg-secondary');
+      }, 3000);
+    }, 800);
+  });
+
+  document.getElementById('btn-email')?.addEventListener('click', function() {
+    const textSpan = document.getElementById('btn-email-text');
+    const originalText = textSpan.innerText;
+    textSpan.innerText = 'Enviando copia PDF...';
+    setTimeout(() => {
+      textSpan.innerText = '¡Copia enviada a laura.gomez@example.com!';
+      setTimeout(() => {
+        textSpan.innerText = originalText;
+      }, 3000);
+    }, 800);
+  });
+</script></main></div></body></html>
