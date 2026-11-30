@@ -326,6 +326,79 @@ function verifyJwt(token) {
   }
 }
 
+// Patrón Singleton: garantiza una única instancia de sesión activa por usuario
+class UserSessionManager {
+  static #instance = null;
+  #sessions = new Map();
+
+  constructor() {
+    if (UserSessionManager.#instance) {
+      return UserSessionManager.#instance;
+    }
+    UserSessionManager.#instance = this;
+  }
+
+  static getInstance() {
+    if (!UserSessionManager.#instance) {
+      UserSessionManager.#instance = new UserSessionManager();
+    }
+    return UserSessionManager.#instance;
+  }
+
+  registerSession(username, jwtToken, role, clientInfo = 'Web Client') {
+    const key = username.toLowerCase();
+    const previousSessionInvalidated = this.#sessions.has(key);
+    const session = {
+      sessionId: 'SES-' + crypto.randomBytes(4).toString('hex').toUpperCase(),
+      username,
+      jwtToken,
+      role,
+      clientInfo,
+      loginAt: new Date().toISOString()
+    };
+    this.#sessions.set(key, session);
+    return { session, previousSessionInvalidated };
+  }
+
+  isTokenActive(username, jwtToken) {
+    if (!username || !jwtToken) return false;
+    const current = this.#sessions.get(username.toLowerCase());
+    return Boolean(current && current.jwtToken === jwtToken);
+  }
+
+  invalidateSession(username) {
+    if (!username) return false;
+    return this.#sessions.delete(username.toLowerCase());
+  }
+
+  getAllActiveSessions() {
+    return Array.from(this.#sessions.values()).map(({ sessionId, username, role, loginAt }) => ({
+      sessionId,
+      username,
+      role,
+      loginAt
+    }));
+  }
+}
+
+function authenticateRequest(req) {
+  const authHeader = req.headers['authorization'] || '';
+  const token = authHeader.replace(/^Bearer\s+/i, '');
+  const payload = verifyJwt(token);
+  if (!payload) {
+    return { ok: false, error: 'No autorizado', message: 'Debes iniciar sesión con un token JWT válido' };
+  }
+  if (!UserSessionManager.getInstance().isTokenActive(payload.sub, token)) {
+    return {
+      ok: false,
+      sessionReplaced: true,
+      error: 'Sesión reemplazada',
+      message: 'Tu sesión fue cerrada porque este usuario inició sesión en otra instancia (Sesión Única Singleton).'
+    };
+  }
+  return { ok: true, payload, token };
+}
+
 function maskOwnerName(fullName) {
   if (!fullName) return 'Tutor registrado';
   const parts = fullName.trim().split(/\s+/);
@@ -435,7 +508,7 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, results);
   }
 
-  // 4. Autenticación JWT: Login
+  // 4. Autenticación JWT: Login (Patrón Singleton - 1 instancia por usuario)
   if (pathname === '/api/auth/login' && method === 'POST') {
     const body = await parseJsonBody(req);
     const identifier = (body.username || '').trim();
@@ -449,7 +522,10 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    const token = createJwt({ sub: user.username, role: user.role, id: user.id });
+    const token = createJwt({ sub: user.username, role: user.role, id: user.id, nonce: crypto.randomBytes(4).toString('hex') });
+    const { session, previousSessionInvalidated } = UserSessionManager.getInstance()
+      .registerSession(user.username, token, user.role, req.headers['user-agent'] || 'Web Client');
+
     return sendJson(res, 200, {
       token,
       tokenType: 'Bearer',
@@ -458,11 +534,13 @@ const server = http.createServer(async (req, res) => {
       email: user.email,
       fullName: user.fullName,
       role: user.role,
-      licenseNumber: user.licenseNumber
+      licenseNumber: user.licenseNumber,
+      sessionId: session.sessionId,
+      previousSessionInvalidated
     });
   }
 
-  // 5. Autenticación JWT: Registro
+  // 5. Autenticación JWT: Registro (Patrón Singleton)
   if (pathname === '/api/auth/register' && method === 'POST') {
     const body = await parseJsonBody(req);
     const { username, email, password, fullName, role, licenseNumber } = body;
@@ -489,7 +567,10 @@ const server = http.createServer(async (req, res) => {
     };
 
     users.push(newUser);
-    const token = createJwt({ sub: newUser.username, role: newUser.role, id: newUser.id });
+    const token = createJwt({ sub: newUser.username, role: newUser.role, id: newUser.id, nonce: crypto.randomBytes(4).toString('hex') });
+    const { session, previousSessionInvalidated } = UserSessionManager.getInstance()
+      .registerSession(newUser.username, token, newUser.role, req.headers['user-agent'] || 'Web Client');
+
     return sendJson(res, 201, {
       token,
       tokenType: 'Bearer',
@@ -498,20 +579,35 @@ const server = http.createServer(async (req, res) => {
       email: newUser.email,
       fullName: newUser.fullName,
       role: newUser.role,
-      licenseNumber: newUser.licenseNumber
+      licenseNumber: newUser.licenseNumber,
+      sessionId: session.sessionId,
+      previousSessionInvalidated
     });
+  }
+
+  // 5b. Logout (invalida la única instancia activa del usuario en el Singleton)
+  if (pathname === '/api/auth/logout' && method === 'POST') {
+    const auth = authenticateRequest(req);
+    if (auth.ok) {
+      UserSessionManager.getInstance().invalidateSession(auth.payload.sub);
+    }
+    return sendJson(res, 200, { message: 'Sesión única cerrada correctamente' });
+  }
+
+  // 5c. Monitor de sesiones activas del Singleton
+  if (pathname === '/api/auth/sessions' && method === 'GET') {
+    const auth = authenticateRequest(req);
+    if (!auth.ok) return sendJson(res, 401, auth);
+    const sessions = UserSessionManager.getInstance().getAllActiveSessions();
+    return sendJson(res, 200, { singletonActiveUsers: sessions.length, sessions });
   }
 
   // 6. Autenticación JWT: Usuario actual
   if (pathname === '/api/auth/me' && method === 'GET') {
-    const authHeader = req.headers['authorization'] || '';
-    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
+    const auth = authenticateRequest(req);
+    if (!auth.ok) return sendJson(res, 401, auth);
 
-    if (!payload) {
-      return sendJson(res, 401, { error: 'No autorizado: Token JWT inválido o expirado' });
-    }
-
-    const user = users.find(u => u.username === payload.sub);
+    const user = users.find(u => u.username === auth.payload.sub);
     if (!user) return sendJson(res, 404, { error: 'Usuario no encontrado' });
 
     return sendJson(res, 200, {
@@ -571,11 +667,11 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 404, { error: 'Paciente no encontrado' });
     }
 
-    const authHeader = req.headers['authorization'] || '';
-    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
-    if (!payload) {
-      return sendJson(res, 401, { error: 'No autorizado: Debes iniciar sesión con JWT' });
+    const auth = authenticateRequest(req);
+    if (!auth.ok) {
+      return sendJson(res, 401, auth);
     }
+    const payload = auth.payload;
 
     if (idx === -1) return sendJson(res, 404, { error: 'Paciente no encontrado' });
 
@@ -594,12 +690,11 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  // Pacientes: POST /api/patients (Protegido con JWT)
+  // Pacientes: POST /api/patients (Protegido con JWT + Singleton)
   if (pathname === '/api/patients' && method === 'POST') {
-    const authHeader = req.headers['authorization'] || '';
-    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
-    if (!payload) {
-      return sendJson(res, 401, { error: 'No autorizado: Debes iniciar sesión con JWT para registrar pacientes' });
+    const auth = authenticateRequest(req);
+    if (!auth.ok) {
+      return sendJson(res, 401, auth);
     }
 
     const body = await parseJsonBody(req);
@@ -645,11 +740,11 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/consultations' && method === 'POST') {
-    const authHeader = req.headers['authorization'] || '';
-    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
-    if (!payload) {
-      return sendJson(res, 401, { error: 'No autorizado: Debes iniciar sesión con JWT para registrar consultas' });
+    const auth = authenticateRequest(req);
+    if (!auth.ok) {
+      return sendJson(res, 401, auth);
     }
+    const payload = auth.payload;
 
     const body = await parseJsonBody(req);
     const newConsultation = {
@@ -686,9 +781,8 @@ const server = http.createServer(async (req, res) => {
 
   const vacStatusMatch = pathname.match(/^\/api\/vaccinations\/(\d+)\/status$/);
   if (vacStatusMatch && method === 'PATCH') {
-    const authHeader = req.headers['authorization'] || '';
-    const payload = verifyJwt(authHeader.replace(/^Bearer\s+/i, ''));
-    if (!payload) return sendJson(res, 401, { error: 'No autorizado' });
+    const auth = authenticateRequest(req);
+    if (!auth.ok) return sendJson(res, 401, auth);
 
     const vid = parseInt(vacStatusMatch[1], 10);
     const record = vaccinations.find(v => v.id === vid);

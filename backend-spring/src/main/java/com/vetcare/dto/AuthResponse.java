@@ -12,10 +12,16 @@ public class AuthResponse {
     private String fullName;
     private Role role;
     private String licenseNumber;
+    private String sessionId;
+    private boolean previousSessionInvalidated;
 
     public AuthResponse() {}
 
     public AuthResponse(String token, Long id, String username, String email, String fullName, Role role, String licenseNumber) {
+        this(token, id, username, email, fullName, role, licenseNumber, null, false);
+    }
+
+    public AuthResponse(String token, Long id, String username, String email, String fullName, Role role, String licenseNumber, String sessionId, boolean previousSessionInvalidated) {
         this.token = token;
         this.tokenType = "Bearer";
         this.id = id;
@@ -24,6 +30,8 @@ public class AuthResponse {
         this.fullName = fullName;
         this.role = role;
         this.licenseNumber = licenseNumber;
+        this.sessionId = sessionId;
+        this.previousSessionInvalidated = previousSessionInvalidated;
     }
 
     public String getToken() {
@@ -88,5 +96,21 @@ public class AuthResponse {
 
     public void setLicenseNumber(String licenseNumber) {
         this.licenseNumber = licenseNumber;
+    }
+
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+    }
+
+    public boolean isPreviousSessionInvalidated() {
+        return previousSessionInvalidated;
+    }
+
+    public void setPreviousSessionInvalidated(boolean previousSessionInvalidated) {
+        this.previousSessionInvalidated = previousSessionInvalidated;
     }
 }

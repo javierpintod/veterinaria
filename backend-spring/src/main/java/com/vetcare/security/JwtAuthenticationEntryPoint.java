@@ -21,10 +21,14 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 
+        boolean sessionReplaced = Boolean.TRUE.equals(request.getAttribute("sessionReplaced"));
+
         final Map<String, Object> body = new HashMap<>();
         body.put("status", HttpServletResponse.SC_UNAUTHORIZED);
-        body.put("error", "No autorizado");
-        body.put("message", "Acceso denegado: debes iniciar sesión con un token JWT válido");
+        body.put("error", sessionReplaced ? "Sesión reemplazada" : "No autorizado");
+        body.put("message", sessionReplaced
+                ? "Tu sesión fue cerrada porque este usuario inició sesión en otra instancia (Sesión Única Singleton)."
+                : "Acceso denegado: debes iniciar sesión con un token JWT válido");
         body.put("path", request.getServletPath());
 
         final ObjectMapper mapper = new ObjectMapper();

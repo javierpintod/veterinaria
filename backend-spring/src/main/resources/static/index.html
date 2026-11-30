@@ -736,14 +736,15 @@
         .split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
       document.getElementById('userAvatar').innerText = initials;
 
-      // Personalizar Hero del Dashboard
+      // Personalizar Hero del Dashboard con ID de Sesión Única (Singleton)
+      const sessionBadge = currentUser.sessionId ? ` • ${currentUser.sessionId}` : '';
       document.getElementById('heroSessionPill').className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30';
-      document.getElementById('heroSessionPill').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sesión JWT Activa • ${roleText}`;
+      document.getElementById('heroSessionPill').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sesión Única Singleton • ${roleText}${sessionBadge}`;
       document.getElementById('heroTitle').innerText = `Hola, ${currentUser.fullName}`;
       document.getElementById('heroSubtitle').innerText =
         currentUser.role === 'ROLE_OWNER'
           ? 'Visualiza el estado de tus mascotas, sus fotografías de identificación y su calendario de vacunas.'
-          : 'Panel clínico operativo con autenticación JWT. Registra pacientes con fotografía, consultas y seguimiento de vacunas.';
+          : 'Panel clínico operativo con autenticación JWT y sesión única por usuario (Singleton). Registra pacientes con fotografía, consultas y vacunas.';
     }
 
     function renderGuestUser() {
@@ -764,7 +765,19 @@
 
       const response = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
       if (response.status === 401) {
-        showToast('Debes iniciar sesión con tu cuenta JWT para realizar esta acción.', 'error');
+        let msg = 'Debes iniciar sesión con tu cuenta JWT para realizar esta acción.';
+        try {
+          const errData = await response.json();
+          if (errData.message) msg = errData.message;
+          if (errData.sessionReplaced) {
+            currentToken = null;
+            currentUser = null;
+            localStorage.removeItem('vetcare_jwt_token');
+            localStorage.removeItem('vetcare_jwt_user');
+            renderGuestUser();
+          }
+        } catch {}
+        showToast(msg, 'error');
         openAuthModal('login');
         throw new Error('Unauthorized');
       }
@@ -1288,20 +1301,31 @@
 
         renderAuthenticatedUser();
         closeAuthModal();
-        showToast(`¡Bienvenido/a ${data.fullName}!`, 'success');
+        const extraMsg = data.previousSessionInvalidated
+          ? ' (Se cerró tu instancia anterior — Sesión Única Singleton)'
+          : ` (Instancia única ${data.sessionId || ''})`;
+        showToast(`¡Bienvenido/a ${data.fullName}!${extraMsg}`, 'success');
         await loadDashboardData();
       } catch {
         showToast('Error de conexión con el servidor', 'error');
       }
     }
 
-    function logout() {
+    async function logout() {
+      if (currentToken) {
+        try {
+          await fetch(`${API_BASE}/auth/logout`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${currentToken}` }
+          });
+        } catch {}
+      }
       currentToken = null;
       currentUser = null;
       localStorage.removeItem('vetcare_jwt_token');
       localStorage.removeItem('vetcare_jwt_user');
       renderGuestUser();
-      showToast('Sesión cerrada. Consulta Pública sigue disponible.', 'info');
+      showToast('Instancia de sesión cerrada. Consulta Pública sigue disponible.', 'info');
     }
 
     // ==================== FOTOS DE PACIENTES ====================
