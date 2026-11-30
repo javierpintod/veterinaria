@@ -61,44 +61,47 @@ Una vez iniciado, abre tu navegador en:
 
 ---
 
-## 📂 Estructura del Proyecto Spring Boot
+## 📂 Arquitectura Orientada por Dominios (DDD — Bounded Contexts)
+
+El proyecto sigue **Domain-Driven Design (DDD)**, agrupado por dominios de negocio (*Bounded Contexts*) con separación interna en capas `domain/`, `application/` e `infrastructure/`:
 
 ```
 backend-spring/
 ├── pom.xml
 ├── src/main/
 │   ├── java/com/vetcare/
-│   │   ├── VetCareApplication.java         # Clase Principal Spring Boot
-│   │   ├── config/
-│   │   │   └── DataInitializer.java        # Semillero de datos iniciales demo
-│   │   ├── controller/
-│   │   │   ├── AuthController.java         # Login, registro y sesión JWT
-│   │   │   ├── PatientController.java      # CRUD de pacientes
-│   │   │   ├── ConsultationController.java # Registro clínico e historias
-│   │   │   ├── VaccineController.java      # Calendario de vacunas
-│   │   │   ├── DashboardController.java    # Métricas y Health check
-│   │   │   └── GlobalExceptionHandler.java # Manejo uniforme de errores JSON
-│   │   ├── dto/
-│   │   │   ├── AuthResponse.java
-│   │   │   ├── LoginRequest.java
-│   │   │   ├── RegisterRequest.java
-│   │   │   ├── PatientRequest.java
-│   │   │   └── ConsultationRequest.java
-│   │   ├── model/
-│   │   │   ├── User.java                   # Entidad de usuario
-│   │   │   ├── Role.java                   # Enum de roles
-│   │   │   ├── Patient.java                # Entidad de paciente animal
-│   │   │   ├── Consultation.java           # Consulta y anamnesis
-│   │   │   └── VaccineRecord.java          # Registro de vacunación
-│   │   ├── repository/                     # Repositorios Spring Data JPA
-│   │   └── security/
-│   │       ├── JwtTokenProvider.java       # Generación y validación de tokens
-│   │       ├── JwtAuthenticationFilter.java# Filtro OncePerRequestFilter
-│   │       ├── JwtAuthenticationEntryPoint.java
-│   │       ├── UserDetailsServiceImpl.java
-│   │       └── SecurityConfig.java         # Spring Security 6 FilterChain
+│   │   ├── VetCareApplication.java
+│   │   ├── identity/                       # Dominio de Identidad, JWT y Sesión Única Singleton
+│   │   │   ├── domain/
+│   │   │   │   ├── model/                  # User, Role
+│   │   │   │   ├── repository/             # UserRepository
+│   │   │   │   └── session/                # UserSessionManager (Singleton)
+│   │   │   ├── application/
+│   │   │   │   ├── dto/                    # LoginRequest, RegisterRequest, AuthResponse, UserDto
+│   │   │   │   └── service/                # AuthService
+│   │   │   └── infrastructure/
+│   │   │       ├── security/               # SecurityConfig, JwtTokenProvider, JwtAuthenticationFilter
+│   │   │       └── web/                    # AuthController
+│   │   ├── patients/                       # Dominio de Pacientes y Mascotas (con foto)
+│   │   │   ├── domain/                     # Patient, PatientRepository
+│   │   │   ├── application/                # PatientRequest, PatientService
+│   │   │   └── infrastructure/web/         # PatientController
+│   │   ├── clinical/                       # Dominio de Atención Clínica y Consultas
+│   │   │   ├── domain/                     # Consultation, ConsultationRepository
+│   │   │   ├── application/                # ConsultationRequest, ConsultationService
+│   │   │   └── infrastructure/web/         # ConsultationController
+│   │   ├── immunization/                   # Dominio de Vacunación e Inmunización
+│   │   │   ├── domain/                     # VaccineRecord, VaccineRecordRepository
+│   │   │   ├── application/                # ImmunizationService
+│   │   │   └── infrastructure/web/         # VaccineController
+│   │   ├── portal/                         # Dominio de Consulta Pública (Sin Login) y Dashboard
+│   │   │   ├── application/                # DashboardStatsDto, PortalQueryService
+│   │   │   └── infrastructure/web/         # PublicLookupController, DashboardController
+│   │   └── shared/                         # Shared Kernel
+│   │       └── infrastructure/
+│   │           ├── config/                 # DataInitializer
+│   │           └── web/                    # GlobalExceptionHandler
 │   └── resources/
-│       ├── application.yml                 # Configuración de puerto, H2 y clave secreta JWT
-│       └── static/
-│           └── index.html                  # Sitio web amigable y responsivo
+│       ├── application.yml
+│       └── static/index.html               # Sitio web responsivo y amigable
 ```
